@@ -1,6 +1,6 @@
 import "@mantine/core/styles.css";
 
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ColorSchemeScript } from "@mantine/core";
 
 import { figtreeBold, inter } from "./fonts";
@@ -11,6 +11,7 @@ import "@/css/app.scss";
 import "@/css/devicon.scss";
 import Header from "@/components/Header";
 import SkipLink from "@/components/SkipLink";
+import SupportLinks from "@/components/SupportLinks";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bitrecruit.dawidolko.pl"),
@@ -45,6 +46,7 @@ export const metadata: Metadata = {
     images: ["https://bitrecruit.dawidolko.pl/og-image.png"],
   },
   referrer: "strict-origin-when-cross-origin",
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
@@ -53,6 +55,10 @@ export const metadata: Metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0c0a09",
 };
 
 export default function RootLayout({
@@ -68,6 +74,7 @@ export default function RootLayout({
           content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
         />
         <script src="/a11y/a11y-panel.js" data-accent="#1d4ed8" defer></script>
+        <script src="/pwa.js" defer></script>
         <ColorSchemeScript forceColorScheme="dark" />
       </head>
       <body
@@ -102,6 +109,7 @@ export default function RootLayout({
           <Header />
           {children}
           <footer className="site-footer">
+            <SupportLinks />
             <p>
               BitRecruit — a demonstration IT job board. Built by{" "}
               <a href="https://dawidolko.pl" rel="noopener noreferrer" target="_blank">
