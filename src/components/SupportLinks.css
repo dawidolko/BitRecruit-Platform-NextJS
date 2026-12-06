@@ -148,3 +148,10 @@ html[data-pwa='ios'] .sk-support .sk-install {
     transition: none;
   }
 }
+
+/* On phones the page end clears the floating support and accessibility buttons. */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-bottom: 136px;
+  }
+}

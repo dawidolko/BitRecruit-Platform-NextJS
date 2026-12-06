@@ -29,6 +29,15 @@
   gap: 10px;
 }
 
+.support {
+  display: flex;
+  align-items: center;
+
+  :global(.nsup-menu) {
+    display: none;
+  }
+}
+
 .logo {
 }
 
@@ -348,6 +357,20 @@
     gap: 8px;
     padding-top: 16px;
     border-top: 1px solid #292524;
+  }
+
+  .support {
+    display: block;
+
+    :global(.nsup) {
+      display: none;
+    }
+
+    :global(.nsup-menu) {
+      display: flex;
+      margin-top: 4px;
+      border-top-color: #292524;
+    }
   }
 
   .blogPost {

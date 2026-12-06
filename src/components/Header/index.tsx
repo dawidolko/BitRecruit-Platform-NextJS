@@ -4,6 +4,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import { Button } from "@mantine/core";
 
 import HomeLink from "./HomeLink";
+import NavSupport, { NavSupportMenu } from "@/components/NavSupport";
 
 import s from "./styles.module.scss";
 
@@ -257,6 +258,10 @@ export default function Header() {
               Sign In
             </Button>
             <Button>Post a job</Button>
+          </div>
+          <div className={s.support}>
+            <NavSupport />
+            <NavSupportMenu />
           </div>
         </div>
         {/* end navContent */}
