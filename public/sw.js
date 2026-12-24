@@ -4,12 +4,12 @@
  * are served cache-first. Cross-origin requests are never cached. Bump
  * VERSION to drop every old cache on the next activation.
  */
-const VERSION = 'v2';
+const VERSION = 'v1';
 const PREFIX = 'bitrecruit';
 const STATIC_CACHE = `${PREFIX}-static-${VERSION}`;
 const PAGES_CACHE = `${PREFIX}-pages-${VERSION}`;
 const START_URL = '/';
-const HASHED = [/^\/_next\/static\//, /^\/fonts\//];
+const HASHED = [/^\/_next\/static\//];
 const PAGES_LIMIT = 60;
 
 self.addEventListener('install', (event) => {
