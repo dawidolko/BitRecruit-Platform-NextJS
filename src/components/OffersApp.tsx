@@ -169,7 +169,7 @@ export function OffersApp({ locale }: { locale: Locale }) {
       <div className="wrap">
         <div className="resultbar">
           <div className="resulttext"><p><strong role="status">{t.results(found.length)}.</strong> <span className="muted">{t.examples}</span></p>
-            {example && filters.sort === 'match' && <p className="muted">{t.rankedBy} {[...skills].map(skillLabel).join(', ')}. <button type="button" className="textbtn" onClick={() => setSkillsOpen(true)}>{t.mySkillsEdit}</button></p>}</div>
+            {example && filters.sort === 'match' && <p className="muted">{t.rankedBy} <button type="button" className="textbtn" onClick={() => setSkillsOpen(true)}>{t.mySkillsChoose}</button></p>}</div>
           <div className="row wideonly">
             <Select label={t.sort} hideLabel prefix={`${t.sort}:`} size={36} value={filters.sort} options={sortOptions} onChange={(sort) => change({ ...filters, sort })} align="end" className="sortfield" />
             <Segmented label={t.view} hideLabel value={view} onChange={setView} options={[{ value: 'list', label: t.viewList, icon: 'list' }, { value: 'cards', label: t.viewCards, icon: 'layoutGrid' }]} />

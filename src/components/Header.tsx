@@ -96,8 +96,8 @@ export function Header({ locale, active, pair, itemId }: { locale: Locale; activ
           <LinkButton look="main" size={44} className="block" icon="briefcase" href={PATHS.offers[locale]}>{t.browse}</LinkButton>
           <h3>{t.tools}</h3>
           {TOOLS.map(([key, icon]) => <a key={key} className="sheetrow" href={PATHS[key][locale]} aria-current={current(key)}><Icon name={icon} size={22} />{t[key]}</a>)}
-          <h3><a href={PATHS.techs[locale]}>{t.techs}</a></h3><div className="sheetgrid">{techLinks('sheetrow')}</div>
-          <h3><a href={PATHS.roles[locale]}>{t.roles}</a></h3>{roleLinks('sheetrow')}
+          <h3><a href={PATHS.techs[locale]}>{t.techs}<Icon name="chevronRight" size={18} /></a></h3><div className="sheetgrid">{techLinks('sheetrow')}</div>
+          <h3><a href={PATHS.roles[locale]}>{t.roles}<Icon name="chevronRight" size={18} /></a></h3>{roleLinks('sheetrow')}
           <h3>{t.more}</h3>
           <a className="sheetrow" href={PATHS.guides[locale]} aria-current={current('guides')}><Icon name="books" size={22} />{t.guides}</a>
           <a className="sheetrow" href={PATHS.about[locale]} aria-current={current('about')}><Icon name="infoCircle" size={22} />{t.about}</a>

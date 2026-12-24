@@ -112,7 +112,7 @@ export function ToolPage({ locale, tool }: { locale: Locale; tool: 'compare' | '
   return (
     <Page locale={locale} active={tool} pair={pagePair(tool)} tool data={[appData(locale, text.h1, text.description, path), breadcrumbs([{ name: t.home, path: PATHS.home[locale] }, { name: t[tool], path }]), faqData(text.faq!)]}>
       <div className="wrap toolhead"><h1>{text.h1}</h1><p>{text.lead}</p></div>
-      <div className={`wrap toolbody${tool === 'tracker' ? ' broad' : ''}`}><App locale={locale} /></div>
+      <div className="wrap toolbody"><App locale={locale} /></div>
       <div className="wrap reading band"><div className="prose"><Sections items={text.sections} /></div>
         <aside className="nexttools" aria-label={t.tools}><h2>{t.tools}</h2><ul className="linklist">{others.map(([key, icon]) => <li key={key}><a href={PATHS[key][locale]}><Icon name={icon} size={20} />{t[key]}</a></li>)}<li><a href={itemPath('guide', tool === 'tracker' ? 'interview' : 'negotiate', locale)}><Icon name="books" size={20} />{GUIDES[tool === 'tracker' ? 'interview' : 'negotiate'][locale].short}</a></li></ul></aside>
       </div>
@@ -165,8 +165,10 @@ export function TopicPage({ locale, kind, id }: { locale: Locale; kind: 'tech' |
       <div className="wrap topichead">
         <Crumbs locale={locale} trail={[{ name: t[parent], path: PATHS[parent][locale] }, { name }]} />
         <div className="topictitle">{kind === 'tech' ? <TechIcon id={id} size={56} /> : <span className="roleicon"><Icon name={ROLE_ICONS[id as RoleId]} size={30} /></span>}<h1>{text.h1}</h1></div>
-        {text.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        <div className="row"><LinkButton look="main" size={44} href={board} after="arrowRight">{t.openInBoard}: {offers.length}</LinkButton></div>
+        <div className="topicintro">
+          <div>{text.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<div className="row"><LinkButton look="main" size={44} href={board} after="arrowRight">{t.openInBoard}: {offers.length}</LinkButton></div></div>
+          <RangeChart offers={offers} locale={locale} />
+        </div>
       </div>
       <div className="wrap reading">
         <article className="prose">
@@ -182,7 +184,7 @@ export function TopicPage({ locale, kind, id }: { locale: Locale; kind: 'tech' |
       </div>
       <section className="wrap band" aria-labelledby="topic-offers">
         <h2 id="topic-offers">{t.offersWith(name)}</h2>
-        <div className="topicoffers"><OfferList locale={locale} ids={offers.slice(0, 4).map((offer) => offer.id)} /><RangeChart offers={offers} locale={locale} /></div>
+        <OfferList locale={locale} ids={offers.slice(0, 3).map((offer) => offer.id)} tiles />
       </section>
       <div className="wrap band"><Faq locale={locale} items={text.faq} /></div>
     </Page>

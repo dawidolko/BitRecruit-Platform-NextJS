@@ -72,7 +72,7 @@ export function OfferCard({ offer, locale, skills, variant, selected, onPreview,
       <CompanyMark id={offer.company} size={variant === 'row' ? 44 : 40} />
       <div className="offermain">
         <Title><a href={itemPath('offer', offer.id, locale)} onClick={onPreview} aria-current={selected || undefined}>{offer.title}</a></Title>
-        <p className="muted">{companyName(offer.company)}<span className="dot" />{cityName(offer.city, locale)}<span className="dot" />{MODES[offer.mode][locale]}{variant === 'row' && <><span className="dot" /><span className="when">{daysAgo(offer.days, locale)}</span></>}</p>
+        <p className="muted meta">{[companyName(offer.company), cityName(offer.city, locale), MODES[offer.mode][locale], ...(variant === 'row' ? [daysAgo(offer.days, locale)] : [])].map((item) => <span key={item}>{item}</span>)}</p>
       </div>
       <PayLines offer={offer} locale={locale} brief />
       <div className="chips">{offer.must.map((id) => <SkillChip key={id} id={id} locale={locale} state={skills.has(id) ? 'have' : 'missing'} />)}</div>

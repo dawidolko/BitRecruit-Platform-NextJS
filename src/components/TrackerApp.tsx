@@ -161,7 +161,7 @@ export function TrackerApp({ locale }: { locale: Locale }) {
         {STAGES.map((stage) => {
           const list = entries.filter((entry) => entry.stage === stage);
           return (
-            <section key={stage} className={`column ${stage}${over === stage ? ' over' : ''}${list.length ? '' : ' bare'}`} aria-labelledby={`col-${stage}`} onDragOver={(event) => { event.preventDefault(); if (over !== stage) setOver(stage); }} onDrop={drop(stage)}>
+            <section key={stage} className={`column in-${stage}${over === stage ? ' over' : ''}${list.length ? '' : ' bare'}`} aria-labelledby={`col-${stage}`} onDragOver={(event) => { event.preventDefault(); if (over !== stage) setOver(stage); }} onDrop={drop(stage)}>
               <div className="columnhead"><h2 id={`col-${stage}`}>{t.stages[stage]}</h2><span className="count">{list.length}</span></div>
               {list.map(card)}
               {!list.length && <p className="columnempty">{dragged ? t.emptyLane : t.emptyBoard}</p>}

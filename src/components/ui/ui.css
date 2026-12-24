@@ -22,7 +22,7 @@
 .btn[data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
 
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.lab { font-size: 14px; font-weight: 600; line-height: 1.35; padding: 0; }
+legend.lab { margin-bottom: 6px; } .lab { font-size: 14px; font-weight: 600; line-height: 1.35; padding: 0; }
 .hint { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); } .err { font-size: 13.5px; line-height: 1.45; color: var(--bad); font-weight: 500; }
 .inputbox { --h: 40px; display: flex; align-items: center; gap: 10px; min-height: var(--h); padding: 0 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); transition: border-color .12s, box-shadow .12s; }
 .inputbox.s36 { --h: 36px; } .inputbox.s44 { --h: 44px; }

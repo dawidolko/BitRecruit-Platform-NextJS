@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/types';
 import { OfferCard } from './OfferCard';
 import { useSkills } from './Skills';
 
-export function OfferList({ locale, ids }: { locale: Locale; ids: string[] }) {
+export function OfferList({ locale, ids, tiles }: { locale: Locale; ids: string[]; tiles?: boolean }) {
   const { skills } = useSkills();
-  return <div className="offerlist">{ids.map((id) => <OfferCard key={id} offer={OFFER_BY_ID.get(id)!} locale={locale} skills={skills} variant="row" />)}</div>;
+  return <div className={tiles ? 'offertiles' : 'offerlist'}>{ids.map((id) => <OfferCard key={id} offer={OFFER_BY_ID.get(id)!} locale={locale} skills={skills} variant={tiles ? 'tile' : 'row'} />)}</div>;
 }

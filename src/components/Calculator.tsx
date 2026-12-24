@@ -50,17 +50,17 @@ export function Calculator({ locale }: { locale: Locale }) {
         <Select label={t.zus} value={options.zus} onChange={(zus: Zus) => setOptions({ ...options, zus })} options={(['full', 'small', 'start'] as const).map((value) => ({ value, label: t.zusOptions[value] }))} />
         <RangeField label={t.daysOff} value={options.daysOff} min={0} max={60} step={1} unit={t.days} onChange={(daysOff) => setOptions({ ...options, daysOff })} />
         <RangeField label={t.costs} value={options.costs} min={0} max={5000} step={50} unit={unit} onChange={(costs) => setOptions({ ...options, costs })} />
+        <div className="equal"><p>{t.equal(money(equal))}</p><Button size={36} onClick={() => setInvoice(Math.min(50000, Math.max(5000, equal)))}>{t.equalSet}</Button></div>
       </div>
       <div className="calcresult">
         <p className="verdict wide-type" role="status">{verdict}</p>
         {sides.map(([key, result]) => (
           <div key={key} className="side">
-            <p><span>{CONTRACTS[key][locale]}</span><strong className="num">{money(result.net / 12)}&nbsp;{unit}</strong></p>
+            <p><span>{CONTRACTS[key][locale]}<small>{t.takeHome}</small></span><strong className="num">{money(result.net / 12)}&nbsp;{unit}</strong></p>
             <PayBar result={result} of={most} label={`${CONTRACTS[key][locale]}: ${describe(result)}`} />
           </div>
         ))}
         <ul className="legend">{PARTS.map((part) => <li key={part}><i className={part} />{names[part]}</li>)}</ul>
-        <div className="equal"><p>{t.equal(money(equal))}</p><Button size={36} onClick={() => setInvoice(Math.min(50000, Math.max(5000, equal)))}>{t.equalSet}</Button></div>
         <div className="tablebox"><table>
           <caption>{t.breakdown}, {unit}</caption>
           <thead><tr><th scope="col">{t.item}</th><th scope="col">{t.employmentShort}</th><th scope="col">B2B</th></tr></thead>
