@@ -6,11 +6,11 @@
 
 > 🚀 **IT Career Platform** - a modern, fully frontend IT job board that runs without a backend
 
-**BitRecruit** is a modern IT job board platform built with Next.js 13, React 18, Mantine UI and Tailwind CSS. It ships with built-in mock data — 48 realistic job offers generated at build time — so the whole application runs client-side with no server required.
+**BitRecruit** is a modern IT job board platform built with Next.js 16, React 18, Mantine UI and Tailwind CSS. It ships with built-in mock data — 48 realistic job offers generated at build time — so the whole application runs client-side with no server required.
 
-The project demonstrates a filterable, sortable and paginated job listing built on the Next.js App Router, with Zustand for state, React Query for data access and a dark emerald-cyan design, exported as a fully static site.
+The project demonstrates a filterable, sortable and paginated job listing built on the Next.js App Router, with a React context for state and a dark emerald-cyan design, exported as a fully static site.
 
-![Next.js](https://img.shields.io/badge/Next.js-13.5-000000?logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Mantine](https://img.shields.io/badge/Mantine-7-339AF0?logo=mantine&logoColor=white)
@@ -52,7 +52,7 @@ A dark-themed job board showing developer roles with filters, pagination, salary
 | **Filters** | Sidebar filter panel for technology, category, seniority and salary | `src/components/Filters` |
 | **JobOffers** | Offer list, card, grid/list toggle, header controls and pagination | `src/components/JobOffers*`, `JobOffer`, `JobOfferSalary` |
 | **Hero / Header** | Landing hero with CTA and the top navigation bar | `src/components/Hero`, `src/components/Header` |
-| **Providers** | Job offers context, React Query provider and the Mantine theme registry | `src/providers` |
+| **Providers** | Job offers context and the Mantine theme registry | `src/providers` |
 | **Services** | Data access layer over the mock dataset | `src/services/jobOffersService.ts` |
 | **Data** | Build-time mock generator producing 48 offers | `src/data/mockData.ts` |
 | **Utils** | Offer helpers, query-string handling, technology metadata, UUIDs | `src/utils` |
@@ -71,19 +71,17 @@ A dark-themed job board showing developer roles with filters, pagination, salary
 
 ### Frontend
 
-- **Next.js 13.5** — React framework with the App Router
+- **Next.js 16** — React framework with the App Router
 - **React 18** — UI library with Suspense
 - **TypeScript 5** — Static type checking
 - **Mantine 7** — UI components (Button, Modal, Pagination, etc.), with `@mantine/hooks`
 - **Tailwind CSS 3** — Utility-first CSS framework
 - **SCSS Modules** — Scoped component styles via `sass`
 - **Tabler Icons** and **devicon** — Iconography and technology logos
-- **react-world-flags** — Country flags
 
 ### State & Data
 
-- **Zustand** — State management
-- **TanStack React Query 5** — Data fetching and caching
+- **React context** — State of the offers, the filters and the pages
 - **Day.js** — Date formatting
 - **query-string** — URL query parameter handling
 
@@ -99,7 +97,7 @@ A dark-themed job board showing developer roles with filters, pagination, salary
 
 ### Prerequisites
 
-- **Node.js** >= 18.x
+- **Node.js** >= 20.9
 - **npm** >= 9.x (or yarn / pnpm)
 
 ### 1. Clone the Repository
