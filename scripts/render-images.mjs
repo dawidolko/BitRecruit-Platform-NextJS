@@ -1,10 +1,10 @@
 /*
  * Draws every picture of the site from the running product: shots of the tools for menus and cards, and one share picture per page.
- * Usage: npm run dev, then BASE=http://localhost:3000 PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROME=/path/to/chrome npm run images [shots|og|docs]
- * It needs playwright-core and cwebp on the machine; they are not dependencies of the site.
+ * Usage: npm run dev, then BASE=http://localhost:3000 PLAYWRIGHT=/path/to/playwright-core/index.mjs CHROME=/path/to/chrome npm run images [shots|og|icons|docs]
+ * It needs playwright-core, cwebp and img2webp on the machine; they are not dependencies of the site.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright-core');
 const base = process.env.BASE ?? 'http://localhost:3000';
@@ -52,10 +52,10 @@ if (!wanted || wanted === 'shots') {
 if (!wanted || wanted === 'og') {
   const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
   const addresses = [...sitemap.matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((match) => match[1]);
-  const { page, close } = await open('/', { viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
+  const size = { viewport: { width: 1200, height: 630 }, colorScheme: 'light' };
   for (const address of addresses) {
-    await page.goto(base + address, { waitUntil: 'load' });
-    await page.waitForTimeout(500);
+    const locale = address.startsWith('/pl/') ? 'pl' : 'en';
+    const { page, close } = await open(address === PATHS.compare[locale].split('?')[0] ? PATHS.compare[locale] : address, size);
     const file = await page.evaluate(() => new URL(document.querySelector('meta[property="og:image"]').content).pathname);
     if (address.includes('tracker') || address.includes('lista-aplikacji')) { await page.evaluate(example); await page.waitForTimeout(400); }
     await page.evaluate(() => {
@@ -85,8 +85,20 @@ if (!wanted || wanted === 'og') {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
     await page.screenshot({ path: out + file.slice(1), type: 'jpeg', quality: 80 });
+    await close();
   }
-  await close();
+}
+
+if (!wanted || wanted === 'icons') {
+  const mark = readFileSync(`${out}icon.svg`, 'utf8');
+  // The maskable icon is cut to any shape by the system, so its ground fills the square and the mark is kept in the safe middle.
+  const wide = mark.replace('rx="7"', '').replace('viewBox="0 0 32 32"', 'viewBox="-5 -5 42 42"').replace('<rect width="32" height="32"', '<rect x="-5" y="-5" width="42" height="42"');
+  for (const [file, size, svg] of [['favicon-32.png', 32, mark], ['icon-192.png', 192, mark], ['icon-512.png', 512, mark], ['apple-touch-icon.png', 180, mark.replace('rx="7"', '')], ['icon-maskable-512.png', 512, wide]]) {
+    const page = await browser.newPage({ viewport: { width: size, height: size } });
+    await page.setContent(`<style>html,body{margin:0;background:none}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
+    await page.screenshot({ path: out + file, omitBackground: true });
+    await page.close();
+  }
 }
 
 if (!wanted || wanted === 'docs') {
@@ -102,6 +114,50 @@ if (!wanted || wanted === 'docs') {
     await page.addStyleTag({ content: '.toasts{display:none!important}' });
     await page.screenshot({ path: `${docs}tmp.png` });
     webp(`${docs}tmp.png`, `${docs}${name}.webp`, 84);
+    await close();
+  }
+
+  const readme = new URL('../docs/readme/', import.meta.url).pathname;
+  const temp = `${readme}tmp.png`;
+  for (const [name, options] of [['desktop', { viewport: { width: 1440, height: 900 } }], ['mobile', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 520 / 390, isMobile: true, hasTouch: true }]]) {
+    const { page, close } = await open('/', { ...options, colorScheme: 'light' });
+    await page.screenshot({ path: temp });
+    webp(temp, `${readme}${name}.webp`);
+    await close();
+  }
+  {
+    const { page, close } = await open('/', { viewport: { width: 1600, height: 500 }, colorScheme: 'light' });
+    await page.evaluate(() => {
+      const logo = document.querySelector('.logo').outerHTML;
+      const board = document.querySelector('.board').outerHTML;
+      document.body.innerHTML = `<div class="bannertext">${logo}<strong>An IT job board that starts with your skills</strong></div>${board}`;
+      document.body.className = 'banner';
+    });
+    await page.addStyleTag({ content: `body.banner{position:relative;display:block;height:500px;overflow:hidden;background:#1746c7;color:#fff}
+      .bannertext{position:absolute;left:72px;top:72px;width:520px}.bannertext .logo{font-size:30px;color:#fff}.bannertext .logo svg{width:48px;height:48px}.bannertext .logo svg rect{fill:#fff}.bannertext .logo svg path:first-of-type{fill:#1746c7}.bannertext .logo svg path:last-child{fill:#e2a400}
+      .bannertext strong{display:block;margin-top:44px;font-size:52px;line-height:1.08;font-weight:780;font-stretch:118%;letter-spacing:-.034em;text-wrap:balance}
+      .banner .board{position:absolute;left:660px;top:56px;width:1240px;margin:0;color:var(--ink)}` });
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: temp });
+    webp(temp, `${readme}banner.webp`, 88);
+    await close();
+  }
+  {
+    // A short loop: skills are added one by one and the cards move between the columns.
+    const { page, close } = await open('/', { viewport: { width: 1240, height: 780 }, colorScheme: 'light', reducedMotion: 'no-preference' });
+    await page.evaluate(() => { document.querySelector('.board').scrollIntoView(); scrollBy(0, -90); });
+    await page.waitForTimeout(1500);
+    const frames = [];
+    const shoot = async (hold) => { const file = `${readme}frame-${String(frames.length).padStart(3, '0')}.png`; await page.screenshot({ path: file }); frames.push([file, hold]); };
+    await shoot(1200);
+    for (const name of ['Vue.js', 'Node.js', 'Docker', 'React', 'Vue.js']) {
+      await page.locator('.board .skillset button', { hasText: name }).first().click();
+      const start = Date.now();
+      while (Date.now() - start < 700) await shoot(70);
+      await shoot(1100);
+    }
+    execFileSync('img2webp', ['-loop', '0', '-lossy', '-q', '58', '-m', '4', ...frames.flatMap(([file, hold]) => ['-d', String(hold), file]), '-o', `${readme}demo.webp`]);
+    for (const [file] of frames) rmSync(file);
     await close();
   }
 }
