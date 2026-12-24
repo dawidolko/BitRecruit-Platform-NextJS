@@ -70,7 +70,7 @@ function Card({ offer, locale, skills, index }: { offer: Offer; locale: Locale; 
       <div className="bcardend">
         <Bits have={have.length} all={offer.must.length} label={t.bits(have.length, offer.must.length)} />
         {missing.map((id) => <SkillChip key={id} id={id} locale={locale} onAdd={() => toggleSkill(id)} />)}
-        {!missing.length && <span className="allin">{have.map(skillLabel).slice(0, 2).join(', ')}{have.length > 2 ? ` +${have.length - 2}` : ''}</span>}
+        {!missing.length && <span className="allin">{have.map((id) => skillLabel(id, locale)).slice(0, 2).join(', ')}{have.length > 2 ? ` +${have.length - 2}` : ''}</span>}
       </div>
     </article>
   );
@@ -89,9 +89,9 @@ export function Board({ locale }: { locale: Locale }) {
     <section className="board" aria-label={t.boardLabel}>
       <div className="boardside">
         <div className="boardhead"><h2>{t.mySkills}</h2>{example ? <span className="muted small">{t.mySkillsExample}</span> : <Button look="quiet" size={32} onClick={() => skillStore.set([])} disabled={!skills.size}>{t.startAgain}</Button>}</div>
-        <div className="skillset">{[...others, ...BOARD_SKILLS].map((id) => <SkillToggle key={id} id={id} on={skills.has(id)} />)}</div>
+        <div className="skillset">{[...others, ...BOARD_SKILLS].map((id) => <SkillToggle key={id} id={id} on={skills.has(id)} locale={locale} />)}</div>
         <SkillSearch locale={locale} skills={skills} />
-        {next && <button type="button" className="nextskill" onClick={() => toggleSkill(next.id)}>{t.next(skillLabel(next.id), next.opens)}</button>}
+        {next && <button type="button" className="nextskill" onClick={() => toggleSkill(next.id)}>{t.next(skillLabel(next.id, locale), next.opens)}</button>}
       </div>
       <div className="lanes" ref={root} aria-live="off">
         {(['fits', 'one', 'two'] as const).map((id) => (

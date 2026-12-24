@@ -32,7 +32,7 @@ const usedSkills = [...SKILLS.keys()].map((id) => [id, OFFERS.filter((offer) => 
 const groupTitle = (key: GroupKey, locale: Locale) => { const t = UI[locale]; return { skill: t.technology, role: t.role, level: t.level, mode: t.mode, contract: t.contract, city: t.city }[key]; };
 function groupOptions(key: GroupKey, locale: Locale): { id: string; label: string }[] {
   switch (key) {
-    case 'skill': return usedSkills.map((id) => ({ id, label: skillLabel(id) }));
+    case 'skill': return usedSkills.map((id) => ({ id, label: skillLabel(id, locale) }));
     case 'role': return ROLE_IDS.map((id) => ({ id, label: ROLES[id][locale] }));
     case 'level': return LEVEL_IDS.map((id) => ({ id: String(id), label: LEVELS[id][locale] }));
     case 'mode': return MODE_IDS.map((id) => ({ id, label: MODES[id][locale] }));

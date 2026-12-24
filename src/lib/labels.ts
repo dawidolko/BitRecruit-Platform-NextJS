@@ -28,7 +28,7 @@ export const CITIES: Record<string, Two> = {
 export const cityName = (id: string, locale: Locale) => CITIES[id]?.[locale] ?? id;
 
 /** 21000 becomes 21 000 with a thin no-break gap that never wraps. */
-export const money = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+export const money = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 export const payRange = (pay: readonly [number, number]) => `${money(pay[0])}\u2013${money(pay[1])}`;
 /** The highest amount an offer reaches, used to sort and to filter by pay. */
 export const topPay = (offer: Offer) => Math.max(offer.b2b?.[1] ?? 0, offer.uop?.[1] ?? 0);

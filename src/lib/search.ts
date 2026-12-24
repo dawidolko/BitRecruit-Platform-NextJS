@@ -1,7 +1,7 @@
 /* Search suggestions: compares without accents and case, and ranks whole-word starts above matches inside a word. */
 import { COMPANIES } from './companies';
 import { CITIES, ROLES, ROLE_IDS } from './labels';
-import { SKILLS } from './skills';
+import { labelOf, SKILLS } from './skills';
 import type { Locale, Offer } from './types';
 
 export const fold = (text: string) => text.toLowerCase().replaceAll('ł', 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -25,7 +25,7 @@ export function suggest(query: string, offers: Offer[], locale: Locale, limit = 
   if (!q) return [];
   const found: (Suggestion & { rank: number })[] = [];
   const add = (score: number, item: Suggestion) => { if (score) found.push({ ...item, rank: score }); };
-  for (const skill of SKILLS.values()) add(rank(q, skill.label, skill.also), { kind: 'skill', id: skill.id, label: skill.label });
+  for (const skill of SKILLS.values()) add(rank(q, labelOf(skill, locale), `${skill.also ?? ''} ${skill.label}`), { kind: 'skill', id: skill.id, label: labelOf(skill, locale) });
   for (const id of ROLE_IDS) add(rank(q, ROLES[id][locale]), { kind: 'role', id, label: ROLES[id][locale] });
   for (const [id, name] of Object.entries(CITIES)) add(rank(q, name[locale], `${name.en} ${name.pl}`), { kind: 'city', id, label: name[locale] });
   for (const company of COMPANIES.values()) add(rank(q, company.name), { kind: 'company', id: company.id, label: company.name, note: company.about[locale] });

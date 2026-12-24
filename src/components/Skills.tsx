@@ -2,7 +2,7 @@
 /* The visitor's set of skills: a picker with search in a window, and the hook that reads the set everywhere. */
 import { useMemo, useState } from 'react';
 import { fold } from '@/lib/search';
-import { COMMON_SKILLS, EXAMPLE_SKILLS, SKILLS, skillLabel } from '@/lib/skills';
+import { COMMON_SKILLS, EXAMPLE_SKILLS, SKILLS, labelOf, skillLabel } from '@/lib/skills';
 import { skillStore, toggleSkill } from '@/lib/store';
 import type { Locale } from '@/lib/types';
 import { UI } from '@/lib/ui';
@@ -19,8 +19,8 @@ export function useSkills() {
   return { skills, example: stored === null };
 }
 
-export function SkillToggle({ id, on }: { id: string; on: boolean }) {
-  return <button type="button" className={`skill${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleSkill(id)}><TechIcon id={id} size={20} />{skillLabel(id)}{on && <Icon name="check" size={16} />}</button>;
+export function SkillToggle({ id, on, locale }: { id: string; on: boolean; locale: Locale }) {
+  return <button type="button" className={`skill${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleSkill(id)}><TechIcon id={id} size={20} />{skillLabel(id, locale)}{on && <Icon name="check" size={16} />}</button>;
 }
 
 export function SkillSearch({ locale, skills }: { locale: Locale; skills: ReadonlySet<string> }) {
@@ -29,9 +29,9 @@ export function SkillSearch({ locale, skills }: { locale: Locale; skills: Readon
   const choices = useMemo<Choice[]>(() => {
     const q = fold(text.trim());
     return [...SKILLS.values()]
-      .filter((skill) => !skills.has(skill.id) && (!q || fold(`${skill.label} ${skill.also ?? ''}`).split(' ').some((word) => word.startsWith(q)) || fold(skill.label).startsWith(q)))
-      .slice(0, 8).map((skill) => ({ key: skill.id, label: skill.label, lead: <TechIcon id={skill.id} size={24} /> }));
-  }, [text, skills]);
+      .filter((skill) => !skills.has(skill.id) && (!q || fold(`${skill.label} ${skill.pl ?? ''} ${skill.also ?? ''}`).split(' ').some((word) => word.startsWith(q)) || fold(labelOf(skill, locale)).startsWith(q)))
+      .slice(0, 8).map((skill) => ({ key: skill.id, label: labelOf(skill, locale), lead: <TechIcon id={skill.id} size={24} /> }));
+  }, [text, skills, locale]);
   return <Combobox label={t.addSkill} placeholder={t.skillPlaceholder} value={text} onValue={setText} choices={choices} onPick={(choice) => { toggleSkill(choice.key); setText(''); }} icon="plus" size={40} clearLabel={t.clear} empty={t.noSkill} />;
 }
 
@@ -43,8 +43,8 @@ export function SkillDialog({ locale, open, onClose }: { locale: Locale; open: b
       <div className="stack">
         <p className="muted">{t.mySkillsNote}</p>
         <SkillSearch locale={locale} skills={skills} />
-        <div><h3 className="lab">{t.chosen}</h3><div className="skillset">{skills.size ? [...skills].map((id) => <SkillToggle key={id} id={id} on />) : <p className="muted">{t.noneChosen}</p>}</div></div>
-        <div><h3 className="lab">{t.common}</h3><div className="skillset">{COMMON_SKILLS.filter((id) => !skills.has(id)).map((id) => <SkillToggle key={id} id={id} on={false} />)}</div></div>
+        <div><h3 className="lab">{t.chosen}</h3><div className="skillset">{skills.size ? [...skills].map((id) => <SkillToggle key={id} id={id} on locale={locale} />) : <p className="muted">{t.noneChosen}</p>}</div></div>
+        <div><h3 className="lab">{t.common}</h3><div className="skillset">{COMMON_SKILLS.filter((id) => !skills.has(id)).map((id) => <SkillToggle key={id} id={id} on={false} locale={locale} />)}</div></div>
       </div>
     </Dialog>
   );

@@ -60,7 +60,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <section className="wrap band explore" aria-labelledby="h-explore">
         <h2 id="h-explore">{text.sections![1].h}</h2>
         <div className="explorecols">
-          <div><h3>{t.techs}</h3><ul className="techgrid">{TECH_IDS.map((id) => <li key={id}><a href={itemPath('tech', id, locale)}><TechIcon id={id} size={28} /><span>{skillLabel(id)}</span></a></li>)}</ul></div>
+          <div><h3>{t.techs}</h3><ul className="techgrid">{TECH_IDS.map((id) => <li key={id}><a href={itemPath('tech', id, locale)}><TechIcon id={id} size={28} /><span>{skillLabel(id, locale)}</span></a></li>)}</ul></div>
           <div><h3>{t.roles}</h3><ul className="rolelist">{ROLE_IDS.map((id) => <li key={id}><a href={itemPath('role', id, locale)}><Icon name={ROLE_ICONS[id]} size={20} />{ROLES[id][locale]}</a></li>)}</ul></div>
           <div><h3>{t.guides}</h3><ul className="guidelist">{GUIDE_IDS.map((id) => <li key={id}><a href={itemPath('guide', id, locale)}><strong>{GUIDES[id][locale].short}</strong><span>{GUIDES[id][locale].lead}</span></a></li>)}</ul></div>
         </div>
@@ -95,7 +95,7 @@ export function OfferPage({ locale, id }: { locale: Locale; id: string }) {
           <aside aria-label={t.similar}>
             <h2>{t.similar}</h2><OfferList locale={locale} ids={similarOffers(offer, OFFERS, 4).map((item) => item.id)} />
             <h2>{t.related}</h2>
-            <ul className="linklist"><li><a href={itemPath('role', offer.role, locale)}><Icon name={ROLE_ICONS[offer.role]} size={20} />{ROLES[offer.role][locale]}</a></li>{techs.map((skill) => <li key={skill}><a href={itemPath('tech', skill, locale)}><TechIcon id={skill} size={22} />{skillLabel(skill)}</a></li>)}</ul>
+            <ul className="linklist"><li><a href={itemPath('role', offer.role, locale)}><Icon name={ROLE_ICONS[offer.role]} size={20} />{ROLES[offer.role][locale]}</a></li>{techs.map((skill) => <li key={skill}><a href={itemPath('tech', skill, locale)}><TechIcon id={skill} size={22} />{skillLabel(skill, locale)}</a></li>)}</ul>
           </aside>
         </div>
       </div>
@@ -133,7 +133,7 @@ function RangeChart({ offers, locale }: { offers: Offer[]; locale: Locale }) {
     <figure className="ranges">
       {(['b2b', 'uop'] as const).map((contract) => {
         const own = rows.filter((row) => row.contract === contract);
-        return own.length ? <div key={contract}><h3>{own[0].label}</h3>{own.map((row) => (
+        return own.length ? <div key={contract}><h2>{own[0].label}</h2>{own.map((row) => (
           <div key={row.level} className="rangerow"><span>{LEVELS[row.level][locale]}</span><span className="track" aria-hidden="true"><i className={contract} style={{ left: `${(row.from / top) * 100}%`, width: `${((row.to - row.from) / top) * 100}%` }} /></span><strong className="num">{payRange([row.from, row.to])} {PLN[locale]}</strong></div>
         ))}</div> : null;
       })}
@@ -146,20 +146,20 @@ function Pairs({ offers, own, locale }: { offers: Offer[]; own?: string; locale:
   const counts = new Map<string, number>();
   for (const offer of offers) for (const id of [...offer.must, ...offer.nice]) if (id !== own) counts.set(id, (counts.get(id) ?? 0) + 1);
   const list = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 8);
-  return <ul className="pairlist">{list.map(([id, count]) => { const body = <><TechIcon id={id} size={24} /><span>{skillLabel(id)}</span><span className="count">{offersCount(count, locale)}</span></>; return <li key={id}>{(TECH_IDS as readonly string[]).includes(id) ? <a href={itemPath('tech', id, locale)}>{body}</a> : <span>{body}</span>}</li>; })}</ul>;
+  return <ul className="pairlist">{list.map(([id, count]) => { const body = <><TechIcon id={id} size={24} /><span>{skillLabel(id, locale)}</span><span className="count">{offersCount(count, locale)}</span></>; return <li key={id}>{(TECH_IDS as readonly string[]).includes(id) ? <a href={itemPath('tech', id, locale)}>{body}</a> : <span>{body}</span>}</li>; })}</ul>;
 }
 
 export function TopicPage({ locale, kind, id }: { locale: Locale; kind: 'tech' | 'role'; id: string }) {
   const t = UI[locale];
   const text = kind === 'tech' ? TECHS[locale][id as TechId] : ROLE_TEXTS[locale][id as RoleId];
-  const name = kind === 'tech' ? skillLabel(id) : ROLES[id as RoleId][locale];
+  const name = kind === 'tech' ? skillLabel(id, locale) : ROLES[id as RoleId][locale];
   const offers = newest(kind === 'tech' ? withSkill(id) : withRole(id as RoleId));
   const parent = kind === 'tech' ? 'techs' : 'roles';
   const path = itemPath(kind, id, locale);
   const board = `${PATHS.offers[locale]}?${kind === 'tech' ? 'skill' : 'role'}=${id}`;
   const siblings = kind === 'tech'
     ? [...new Set(offers.map((offer) => offer.role))].slice(0, 4).map((role) => ({ href: itemPath('role', role, locale), icon: <Icon name={ROLE_ICONS[role]} size={20} />, label: ROLES[role][locale] }))
-    : TECH_IDS.filter((tech) => offers.some((offer) => offer.must.includes(tech))).slice(0, 5).map((tech) => ({ href: itemPath('tech', tech, locale), icon: <TechIcon id={tech} size={22} />, label: skillLabel(tech) }));
+    : TECH_IDS.filter((tech) => offers.some((offer) => offer.must.includes(tech))).slice(0, 5).map((tech) => ({ href: itemPath('tech', tech, locale), icon: <TechIcon id={tech} size={22} />, label: skillLabel(tech, locale) }));
   return (
     <Page locale={locale} active={parent} itemId={id} pair={itemPair(kind, id)} data={[articleData(locale, text.h1, text.description, path, `/og/${kind}-${id}-${locale}.jpg`), breadcrumbs([{ name: t.home, path: PATHS.home[locale] }, { name: t[parent], path: PATHS[parent][locale] }, { name, path }]), faqData([...text.questions, ...text.faq])]}>
       <div className="wrap topichead">
@@ -195,7 +195,7 @@ export function IndexPage({ locale, kind }: { locale: Locale; kind: 'techs' | 'r
   const t = UI[locale];
   const text = PAGES[kind][locale];
   const items = kind === 'techs'
-    ? TECH_IDS.map((id) => ({ id, path: itemPath('tech', id, locale), name: skillLabel(id), icon: <TechIcon id={id} size={40} />, text: TECHS[locale][id].intro[0], count: withSkill(id).length }))
+    ? TECH_IDS.map((id) => ({ id, path: itemPath('tech', id, locale), name: skillLabel(id, locale), icon: <TechIcon id={id} size={40} />, text: TECHS[locale][id].intro[0], count: withSkill(id).length }))
     : kind === 'roles'
       ? ROLE_IDS.map((id) => ({ id, path: itemPath('role', id, locale), name: ROLES[id][locale], icon: <span className="roleicon small"><Icon name={ROLE_ICONS[id]} size={22} /></span>, text: ROLE_TEXTS[locale][id].intro[0], count: withRole(id).length }))
       : GUIDE_IDS.map((id) => ({ id, path: itemPath('guide', id, locale), name: GUIDES[id][locale].h1, icon: <span className="roleicon small"><Icon name={GUIDES[id][locale].icon} size={22} /></span>, text: GUIDES[id][locale].description, count: 0 }));
@@ -203,6 +203,7 @@ export function IndexPage({ locale, kind }: { locale: Locale; kind: 'techs' | 'r
     <Page locale={locale} active={kind} pair={pagePair(kind)} data={[listData(text.h1, items), breadcrumbs([{ name: t.home, path: PATHS.home[locale] }, { name: t[kind], path: PATHS[kind][locale] }])]}>
       <div className="wrap topichead"><Crumbs locale={locale} trail={[{ name: t[kind] }]} /><h1>{text.h1}</h1><p>{text.lead}</p></div>
       <ul className="wrap indexlist">{items.map((item) => <li key={item.id}>{item.icon}<div><h2><a href={item.path}>{item.name}</a></h2><p>{item.text}</p>{item.count > 0 && <span className="count">{offersCount(item.count, locale)}</span>}</div></li>)}</ul>
+      {text.sections && <div className="wrap band"><div className="prose"><Sections items={text.sections} /></div></div>}
     </Page>
   );
 }

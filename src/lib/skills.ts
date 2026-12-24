@@ -1,5 +1,7 @@
 /* The vocabulary of skills: label, icon file in public/tech and other spellings people type in the search. */
-export interface Skill { id: string; label: string; icon?: true; also?: string }
+import type { Locale } from './types';
+
+export interface Skill { id: string; label: string; /** Only when the Polish name differs. */ pl?: string; icon?: true; also?: string }
 
 const list: Skill[] = [
   { id: 'javascript', label: 'JavaScript', icon: true, also: 'js ecmascript' },
@@ -8,7 +10,7 @@ const list: Skill[] = [
   { id: 'nextjs', label: 'Next.js', icon: true, also: 'next nextjs' },
   { id: 'angular', label: 'Angular', icon: true, also: 'angularjs' },
   { id: 'vue', label: 'Vue.js', icon: true, also: 'vuejs vue nuxt' },
-  { id: 'html', label: 'HTML and CSS', icon: true, also: 'html5 css css3 sass' },
+  { id: 'html', label: 'HTML and CSS', pl: 'HTML i CSS', icon: true, also: 'html5 css css3 sass' },
   { id: 'nodejs', label: 'Node.js', icon: true, also: 'node express' },
   { id: 'nestjs', label: 'NestJS', icon: true, also: 'nest' },
   { id: 'python', label: 'Python', icon: true, also: 'py' },
@@ -16,7 +18,7 @@ const list: Skill[] = [
   { id: 'fastapi', label: 'FastAPI', icon: true },
   { id: 'java', label: 'Java', icon: true, also: 'jvm' },
   { id: 'spring', label: 'Spring Boot', icon: true },
-  { id: 'dotnet', label: '.NET and C#', icon: true, also: 'c# csharp dotnet asp.net net' },
+  { id: 'dotnet', label: '.NET and C#', pl: '.NET i C#', icon: true, also: 'c# csharp dotnet asp.net net' },
   { id: 'go', label: 'Go', icon: true, also: 'golang' },
   { id: 'php', label: 'PHP', icon: true },
   { id: 'laravel', label: 'Laravel', icon: true },
@@ -24,7 +26,7 @@ const list: Skill[] = [
   { id: 'rails', label: 'Ruby on Rails', icon: true, also: 'ruby' },
   { id: 'kotlin', label: 'Kotlin', icon: true },
   { id: 'android', label: 'Android', icon: true },
-  { id: 'swift', label: 'Swift and iOS', icon: true, also: 'ios iphone swiftui' },
+  { id: 'swift', label: 'Swift and iOS', pl: 'Swift i iOS', icon: true, also: 'ios iphone swiftui' },
   { id: 'flutter', label: 'Flutter', icon: true, also: 'dart' },
   { id: 'reactnative', label: 'React Native', also: 'rn expo' },
   { id: 'sql', label: 'SQL', icon: true, also: 'postgres postgresql mysql' },
@@ -49,20 +51,21 @@ const list: Skill[] = [
   { id: 'spark', label: 'Spark', icon: true, also: 'pyspark' },
   { id: 'playwright', label: 'Playwright', icon: true, also: 'selenium e2e' },
   { id: 'cypress', label: 'Cypress', icon: true, also: 'e2e' },
-  { id: 'testdesign', label: 'Test design', also: 'manual testing istqb testowanie' },
-  { id: 'networks', label: 'Networking', also: 'tcp ip sieci' },
+  { id: 'testdesign', label: 'Test design', pl: 'Projektowanie testów', also: 'manual testing istqb testowanie' },
+  { id: 'networks', label: 'Networking', pl: 'Sieci', also: 'tcp ip sieci' },
   { id: 'siem', label: 'SIEM', also: 'soc splunk' },
   { id: 'owasp', label: 'OWASP', also: 'pentest appsec' },
   { id: 'figma', label: 'Figma', icon: true },
-  { id: 'research', label: 'User research', also: 'ux badania' },
-  { id: 'accessibility', label: 'Accessibility', also: 'a11y wcag' },
+  { id: 'research', label: 'User research', pl: 'Badania użytkowników', also: 'ux badania' },
+  { id: 'accessibility', label: 'Accessibility', pl: 'Dostępność', also: 'a11y wcag' },
   { id: 'scrum', label: 'Scrum', also: 'agile kanban' },
   { id: 'jira', label: 'Jira', icon: true },
-  { id: 'analysis', label: 'Requirements analysis', also: 'business analysis wymagania' },
+  { id: 'analysis', label: 'Requirements analysis', pl: 'Analiza wymagań', also: 'business analysis wymagania' },
 ];
 
 export const SKILLS: ReadonlyMap<string, Skill> = new Map(list.map((skill) => [skill.id, skill]));
-export const skillLabel = (id: string) => SKILLS.get(id)?.label ?? id;
+export const labelOf = (skill: Skill, locale: Locale) => (locale === 'pl' && skill.pl) || skill.label;
+export const skillLabel = (id: string, locale: Locale) => { const skill = SKILLS.get(id); return skill ? labelOf(skill, locale) : id; };
 
 /** The skills offered first when somebody builds a set. */
 export const COMMON_SKILLS = ['javascript', 'typescript', 'react', 'angular', 'vue', 'html', 'git', 'nodejs', 'python', 'java', 'dotnet', 'go', 'php', 'sql', 'docker', 'kubernetes', 'aws', 'spring', 'figma', 'playwright'];

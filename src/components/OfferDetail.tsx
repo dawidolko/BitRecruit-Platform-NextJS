@@ -25,9 +25,10 @@ export function OfferDetail({ offer, locale, page }: { offer: Offer; locale: Loc
   const match = matchOffer(offer, skills);
   const company = COMPANIES.get(offer.company)!;
   const entry = trackerStore.use().find((item) => item.offer === offer.id);
-  const pocket = useMemo(() => ([['uop', offer.uop && employment(middle(offer.uop))], ['b2b', offer.b2b && b2b(middle(offer.b2b))]] as const).filter(([, result]) => result), [offer]);
+  const pocket = useMemo(() => ([['b2b', offer.b2b && b2b(middle(offer.b2b))], ['uop', offer.uop && employment(middle(offer.uop))]] as const).filter(([, result]) => result), [offer]);
   const Title = page ? 'h1' : 'h2';
   const Sub = page ? 'h2' : 'h3';
+  const Small = page ? 'h3' : 'h4';
 
   const apply = () => {
     const before = trackerStore.get();
@@ -36,7 +37,7 @@ export function OfferDetail({ offer, locale, page }: { offer: Offer; locale: Loc
   };
   const skill = (id: string) => {
     const on = skills.has(id);
-    return <li key={id}><button type="button" className={`skill${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleSkill(id)}><TechIcon id={id} size={20} />{skillLabel(id)}<Icon name={on ? 'check' : 'plus'} size={16} /></button></li>;
+    return <li key={id}><button type="button" className={`skill${on ? ' on' : ''}`} aria-pressed={on} onClick={() => toggleSkill(id)}><TechIcon id={id} size={20} />{skillLabel(id, locale)}<Icon name={on ? 'check' : 'plus'} size={16} /></button></li>;
   };
 
   return (
@@ -55,7 +56,7 @@ export function OfferDetail({ offer, locale, page }: { offer: Offer; locale: Loc
       <dl className="facts">
         <div><dt>{t.mode}</dt><dd>{MODES[offer.mode][locale]}</dd></div>
         <div><dt>{t.city}</dt><dd>{cityName(offer.city, locale)}</dd></div>
-        <div><dt>{t.contract}</dt><dd>{[offer.b2b && CONTRACTS.b2b[locale], offer.uop && CONTRACTS.uop[locale]].filter(Boolean).join(', ')}</dd></div>
+        <div><dt>{t.contract}</dt><dd>{offer.b2b && offer.uop ? `B2B, ${CONTRACTS.uop[locale].toLowerCase()}` : CONTRACTS[offer.b2b ? 'b2b' : 'uop'][locale]}</dd></div>
         <div><dt>{t.posted}</dt><dd>{daysAgo(offer.days, locale)}</dd></div>
       </dl>
 
@@ -63,9 +64,9 @@ export function OfferDetail({ offer, locale, page }: { offer: Offer; locale: Loc
 
       <div className="matchbox">
         <div className="matchhead"><Sub>{t.yourMatch}</Sub><Bits have={match.have.length} all={offer.must.length} label={t.bits(match.have.length, offer.must.length)} /></div>
-        <p>{match.missing.length ? `${t.bits(match.have.length, offer.must.length)}. ${t.missing}: ${match.missing.map(skillLabel).join(', ')}.` : t.allSkills}</p>
-        <h4>{t.must}</h4><ul className="skillset">{offer.must.map(skill)}</ul>
-        <h4>{t.nice}</h4><ul className="skillset">{offer.nice.map(skill)}</ul>
+        <p>{match.missing.length ? `${t.bits(match.have.length, offer.must.length)}. ${t.missing}: ${match.missing.map((id) => skillLabel(id, locale)).join(', ')}.` : t.allSkills}</p>
+        <Small className="matchlabel">{t.must}</Small><ul className="skillset">{offer.must.map(skill)}</ul>
+        <Small className="matchlabel">{t.nice}</Small><ul className="skillset">{offer.nice.map(skill)}</ul>
       </div>
 
       <Sub>{t.whatYouDo}</Sub><ul className="dots">{dutiesOf(offer, locale).map((item) => <li key={item}>{item}</li>)}</ul>

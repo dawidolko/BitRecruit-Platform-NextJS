@@ -26,7 +26,7 @@ export function itemText(kind: ItemKind, id: string, locale: Locale): { title: s
   if (kind === 'guide') return GUIDES[id as GuideId][locale];
   const offer = OFFER_BY_ID.get(id)!;
   const where = cityName(offer.city, locale);
-  const skills = offer.must.map(skillLabel).join(', ');
+  const skills = offer.must.map((id) => skillLabel(id, locale)).join(', ');
   return {
     title: `${offer.title}, ${companyName(offer.company)}`,
     description: locale === 'en' ? `Example offer: ${LEVELS[offer.level].en} ${offer.title}, ${where}. Required: ${skills}. See the pay range and your match.` : `Przykładowa oferta: ${offer.title}, ${where}. Wymagane: ${skills}. Zobacz widełki i swoje dopasowanie.`,

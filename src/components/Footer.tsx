@@ -15,7 +15,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="foot">
       <div className="wrap">
         <div className="footgrid">
-          <nav aria-labelledby="f-tech"><h2 id="f-tech">{t.techs}</h2><ul className="two">{TECH_IDS.map((id) => <li key={id}><a href={itemPath('tech', id, locale)}>{skillLabel(id)}</a></li>)}</ul></nav>
+          <nav aria-labelledby="f-tech"><h2 id="f-tech">{t.techs}</h2><ul className="two">{TECH_IDS.map((id) => <li key={id}><a href={itemPath('tech', id, locale)}>{skillLabel(id, locale)}</a></li>)}</ul></nav>
           <nav aria-labelledby="f-role"><h2 id="f-role">{t.roles}</h2><ul>{ROLE_IDS.map((id) => <li key={id}><a href={itemPath('role', id, locale)}>{ROLES[id][locale]}</a></li>)}</ul></nav>
           <nav aria-labelledby="f-tool"><h2 id="f-tool">{t.tools}</h2><ul><li><a href={PATHS.offers[locale]}>{t.offers}</a></li>{(['compare', 'tracker', 'calculator', 'about'] as const).map((key) => <li key={key}><a href={PATHS[key][locale]}>{t[key]}</a></li>)}</ul></nav>
           <nav aria-labelledby="f-guide"><h2 id="f-guide">{t.guides}</h2><ul>{GUIDE_IDS.map((id) => <li key={id}><a href={itemPath('guide', id, locale)}>{GUIDES[id][locale].short}</a></li>)}</ul></nav>

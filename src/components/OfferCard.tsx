@@ -54,7 +54,7 @@ export function PayLines({ offer, locale, brief }: { offer: Offer; locale: Local
 }
 
 export function SkillChip({ id, state, locale, onAdd }: { id: string; state?: 'have' | 'missing'; locale: Locale; onAdd?: () => void }) {
-  const label = skillLabel(id);
+  const label = skillLabel(id, locale);
   if (onAdd) return <button type="button" className="chip add" aria-label={UI[locale].addOne(label)} onClick={onAdd}><Icon name="plus" size={14} />{label}</button>;
   return <span className={`chip ${state ?? ''}`}>{state === 'have' && <><Icon name="check" size={14} /><span className="sr">{UI[locale].has}: </span></>}{label}</span>;
 }

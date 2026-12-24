@@ -114,8 +114,16 @@ export const PAGES: Record<PageKey, Record<Locale, PageText>> = {
     pl: { title: 'Zawody w IT: zadania, wymagania, start', h1: 'Zawody w IT i co się w nich robi', description: 'Dziesięć zawodów w IT, od frontendu po zarządzanie projektem: codzienna praca, wymagania na każdym poziomie, pytania na rozmowie i początek.', lead: 'Nazwa stanowiska mówi niewiele. Te strony mówią, jak wygląda dzień, czego się wymaga i od czego zacząć.' },
   },
   guides: {
-    en: { title: 'Guides to looking for a job in IT', h1: 'Guides to looking for a job in IT', description: 'Practical guides: how to read an IT job advert, prepare for a technical interview, get a first job and talk about pay on B2B or employment.', lead: 'Four short guides for the four moments when most applications fall through.' },
-    pl: { title: 'Poradniki: jak szukać pracy w IT', h1: 'Poradniki: jak szukać pracy w IT', description: 'Praktyczne poradniki: jak czytać ogłoszenie IT, przygotować się do rozmowy technicznej, zdobyć pierwszą pracę i rozmawiać o pieniądzach.', lead: 'Cztery krótkie poradniki na cztery momenty, w których odpada najwięcej aplikacji.' },
+    en: { title: 'Guides to looking for a job in IT', h1: 'Guides to looking for a job in IT', description: 'Practical guides: how to read an IT job advert, prepare for a technical interview, get a first job and talk about pay on B2B or employment.', lead: 'Four short guides for the four moments when most applications fall through.',
+      sections: [
+        { h: 'Which one to read first', p: ['If you send many applications and hear nothing, start with reading adverts: the fault often lies in the choice of offers, not in the CV. If you get invitations but no offers, go to the technical interview. If you change profession, begin with the first job in IT, which describes the order of work for a few months.', 'Read about pay before the first call, not after the last one. The question about expectations usually comes within the first ten minutes.'] },
+        { h: 'How to use them with the board', p: ['Pick your skills on the board, find three offers that lack one skill and read them with the guide open. Then put the real adverts you find elsewhere into the application tracker, together with the date and the next step.'] },
+      ] },
+    pl: { title: 'Poradniki: jak szukać pracy w IT', h1: 'Poradniki: jak szukać pracy w IT', description: 'Praktyczne poradniki: jak czytać ogłoszenie IT, przygotować się do rozmowy technicznej, zdobyć pierwszą pracę i rozmawiać o pieniądzach.', lead: 'Cztery krótkie poradniki na cztery momenty, w których odpada najwięcej aplikacji.',
+      sections: [
+        { h: 'Od którego zacząć', p: ['Jeśli wysyłasz dużo aplikacji i nikt nie odpowiada, zacznij od czytania ogłoszeń: błąd często leży w wyborze ofert, a nie w CV. Jeśli są zaproszenia, ale nie ma ofert, przejdź do rozmowy technicznej. Przy zmianie zawodu najpierw przeczytaj o pierwszej pracy w IT, bo ten poradnik układa kolejność działań na kilka miesięcy.', 'O pieniądzach przeczytaj przed pierwszą rozmową, nie po ostatniej. Pytanie o oczekiwania pada zwykle w ciągu pierwszych dziesięciu minut.'] },
+        { h: 'Jak łączyć je z tablicą', p: ['Zaznacz na tablicy swoje umiejętności, znajdź trzy oferty, w których brakuje jednej, i przeczytaj je z otwartym poradnikiem. Prawdziwe ogłoszenia znalezione gdzie indziej wpisz na listę aplikacji razem z datą i następnym krokiem.'] },
+      ] },
   },
   about: {
     en: {

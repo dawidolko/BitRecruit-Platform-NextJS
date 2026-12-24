@@ -48,7 +48,7 @@ export function TechIcon({ id, size = 24 }: { id: string; size?: number }) {
   );
 }
 
-/** One square per required skill, filled when the visitor has it. */
-export function Bits({ have, all, label }: { have: number; all: number; label: string }) {
-  return <span className={`bits${have === all ? ' whole' : ''}`} role="img" aria-label={label}>{Array.from({ length: all }, (_, i) => <i key={i} className={i < have ? 'yes' : ''} />)}</span>;
+/** One square per required skill, filled when the visitor has it. Without a label it stands next to a text that says the same. */
+export function Bits({ have, all, label }: { have: number; all: number; label?: string }) {
+  return <span className={`bits${have === all ? ' whole' : ''}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>{Array.from({ length: all }, (_, i) => <i key={i} className={i < have ? 'yes' : ''} />)}</span>;
 }

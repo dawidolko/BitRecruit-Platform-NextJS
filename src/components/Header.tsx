@@ -49,9 +49,9 @@ export function Header({ locale, active, pair, itemId }: { locale: Locale; activ
   // Filters live in the address, so they are carried over at the moment of the click.
   const keepQuery = (event: React.MouseEvent<HTMLAnchorElement>) => { event.currentTarget.href = pair[other] + location.search + location.hash; };
 
-  const techLinks = (row: string) => TECH_IDS.map((id) => <a key={id} className={row} href={itemPath('tech', id, locale)} aria-current={current('techs', id)}><TechIcon id={id} size={row === 'sheetrow' ? 24 : 22} />{skillLabel(id)}</a>);
+  const techLinks = (row: string) => TECH_IDS.map((id) => <a key={id} className={row} href={itemPath('tech', id, locale)} aria-current={current('techs', id)}><TechIcon id={id} size={row === 'sheetrow' ? 24 : 22} />{skillLabel(id, locale)}</a>);
   const roleLinks = (row: string) => ROLE_IDS.map((id) => <a key={id} className={row} href={itemPath('role', id, locale)} aria-current={current('roles', id)}><Icon name={ROLE_ICONS[id]} size={22} />{ROLES[id][locale]}</a>);
-  const languageLink = (className: string, text: string) => <a className={className} href={pair[other]} hrefLang={other} lang={other} aria-label={UI[locale].languageLabel} onClick={keepQuery}><Icon name="language" size={20} />{text}</a>;
+  const languageLink = (className: string, text: string) => <a className={className} href={pair[other]} hrefLang={other} lang={other} onClick={keepQuery}><Icon name="language" size={20} />{text}{text === t.language ? null : <span className="sr">, {t.languageLabel}</span>}</a>;
 
   return (
     <header ref={root} className={`head${moved || group ? ' moved' : ''}`}>

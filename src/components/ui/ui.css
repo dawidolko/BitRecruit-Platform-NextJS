@@ -92,5 +92,6 @@ input[type='range']:focus-visible { outline: none; } input[type='range']:focus-v
 .toast { display: flex; align-items: center; gap: 16px; min-height: 48px; padding: 8px 10px 8px 18px; border-radius: 10px; background: #111b30; color: #fff; font-size: 15px; font-weight: 500; line-height: 1.4; box-shadow: var(--shadow-2); animation: pop .18s ease-out; } [data-theme='dark'] .toast { background: #eef2f9; color: #111b30; }
 .toastact { background: none; border-color: transparent; color: #ffe14d; } .toastact:hover { background: rgb(255 255 255 / .12); } [data-theme='dark'] .toastact { color: #1746c7; } [data-theme='dark'] .toastact:hover { background: rgb(17 27 48 / .08); }
 @media (pointer: coarse) {
-  .btn { --h: 44px !important; } .inputbox { --h: 44px !important; } .inputbox .btn { margin-right: -12px !important; } .opt, .check { min-height: 44px; } .seg label > span { min-height: 40px; } .inputbox input, .area { font-size: 16px; } input[type='range'] { height: 44px; } .switch { min-height: 44px; }
+  .btn { --h: 44px !important; } .inputbox { --h: 44px !important; } .inputbox .btn { margin-right: -12px !important; } .opt, .check { min-height: 44px; } .seg label > span { min-height: 40px; } .inputbox input, .area { font-size: 16px; } input[type='range'] { height: 44px; } .switch { min-height: 44px; } button.skill { min-height: 44px; }
+  .chip.add::after, .textbtn::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }

@@ -50,8 +50,15 @@ export const activeCount = (f: Filters) => f.skill.length + f.role.length + f.le
 
 const haystack = (offer: Offer) => fold([
   offer.title, companyName(offer.company), ROLES[offer.role].en, ROLES[offer.role].pl, CITIES[offer.city]?.en, CITIES[offer.city]?.pl,
-  ...[...offer.must, ...offer.nice].map((id) => `${SKILLS.get(id)?.label} ${SKILLS.get(id)?.also ?? ''}`),
+  ...[...offer.must, ...offer.nice].map((id) => `${SKILLS.get(id)?.label} ${SKILLS.get(id)?.pl ?? ''} ${SKILLS.get(id)?.also ?? ''}`),
 ].join(' '));
+
+/** A word that is a whole name of a skill has to match as a whole: "java" is not JavaScript and "go" is not Django. */
+const NAMES = new Set([...SKILLS.values()].flatMap((skill) => words(`${skill.label} ${skill.also ?? ''}`)));
+function says(text: string, wanted: string[]): boolean {
+  const own = new Set(words(text));
+  return wanted.every((word) => (NAMES.has(word) ? own.has(word) : text.includes(word)));
+}
 
 const highest = (offer: Offer, contracts: Contract[]) =>
   contracts.length ? Math.max(0, ...contracts.map((contract) => offer[contract]?.[1] ?? 0)) : topPay(offer);
@@ -67,11 +74,7 @@ export function applyFilters(offers: Offer[], f: Filters, skills: ReadonlySet<st
     if (f.contract.length && !f.contract.some((contract) => offer[contract])) return false;
     if (f.skill.length && !f.skill.some((id) => offer.must.includes(id) || offer.nice.includes(id))) return false;
     if (f.pay && highest(offer, f.contract) < f.pay) return false;
-    if (wanted.length) {
-      const text = haystack(offer);
-      if (!wanted.every((word) => text.includes(word))) return false;
-    }
-    return true;
+    return !wanted.length || says(haystack(offer), wanted);
   });
   if (f.sort === 'pay') return found.sort((a, b) => highest(b, f.contract) - highest(a, f.contract) || a.days - b.days);
   if (f.sort === 'match' && skills.size) return byMatch(found, skills);
