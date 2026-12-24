@@ -15,9 +15,9 @@ import SupportLinks from "@/components/SupportLinks";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bitrecruit.dawidolko.pl"),
-  title: "BitRecruit — IT Career Platform",
+  title: "IT jobs in Poland with salary ranges | BitRecruit",
   description:
-    "Discover top tech opportunities. The smartest way to land your next developer role.",
+    "Browse IT jobs in Poland by technology, seniority and salary range, on a contract or B2B. A demo job board for developers built with Next.js and TypeScript.",
   alternates: {
     canonical: "https://bitrecruit.dawidolko.pl/",
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://bitrecruit.dawidolko.pl/",
     siteName: "BitRecruit",
-    title: "BitRecruit — IT Career Platform",
+    title: "IT jobs in Poland with salary ranges | BitRecruit",
     description:
       "Browse developer roles by technology, seniority and salary. A frontend-only job board built with Next.js.",
     locale: "en_US",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "BitRecruit — IT Career Platform",
+    title: "IT jobs in Poland with salary ranges | BitRecruit",
     description:
       "Browse developer roles by technology, seniority and salary.",
     images: ["https://bitrecruit.dawidolko.pl/og-image.png"],
@@ -112,7 +112,7 @@ export default function RootLayout({
           <footer className="site-footer">
             <SupportLinks />
             <p>
-              BitRecruit — a demonstration IT job board. Built by{" "}
+              BitRecruit, a demonstration IT job board. Built by{" "}
               <a href="https://dawidolko.pl" rel="noopener noreferrer" target="_blank">
                 Dawid Olko
               </a>

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import dayjs from "dayjs";
-import relativeTime from "dayjs/plugin/relativeTime";
 import {
   IconCalendar,
   IconDeviceLaptop,
@@ -15,20 +13,9 @@ import Salary from "@/components/JobOfferSalary";
 
 import s from "./styles.module.scss";
 
-dayjs.extend(relativeTime);
-
-/*
- * The prerendered HTML shows the calendar date, since a relative one is out of
- * date by the time it is served and would not match the first client render.
- */
+/* Day and month only: the offers are sample data, so a year or "2 years ago" would tell the reader nothing. */
 function PostedDate({ date }: { date: string }) {
-  const [label, setLabel] = useState(date.slice(0, 10));
-
-  useEffect(() => {
-    setLabel(dayjs(date).fromNow());
-  }, [date]);
-
-  return <>Posted {label}</>;
+  return <>Posted {dayjs(date.slice(0, 10)).format("D MMMM")}</>;
 }
 
 function UkraineFlag() {

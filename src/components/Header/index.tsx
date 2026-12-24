@@ -12,7 +12,7 @@ export default function Header() {
   return (
     <header className={s.header}>
       <nav className={`container-lg ${s.nav}`}>
-        <HomeLink className={s.logoLink} ariaLabel="BitRecruit — home">
+        <HomeLink className={s.logoLink} ariaLabel="BitRecruit home page">
           <Image
             src="/logo.svg"
             alt=""

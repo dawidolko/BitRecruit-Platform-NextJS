@@ -18,6 +18,15 @@
     position: static;
     margin-bottom: 20px;
   }
+
+  /* On a phone the offers come first: the groups live in the "All filters" dialog. */
+  .panel > .group:not(:first-child) {
+    display: none;
+  }
+
+  .panel > .group {
+    border-bottom: 0;
+  }
 }
 
 .group {

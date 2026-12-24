@@ -4,7 +4,7 @@ import Link from "next/link";
 import s from "./styles.module.scss";
 
 export const metadata: Metadata = {
-  title: "Page not found — BitRecruit",
+  title: "Page not found | BitRecruit",
   description: "This address does not exist on BitRecruit. Go back to the job offers.",
   robots: { index: false, follow: true },
 };
