@@ -1,0 +1,55 @@
+/* Design tokens, the font, base elements and shared text rules. Controls live in components/ui/ui.css, page parts in components/site.css. */
+@font-face { font-family: 'BitRecruit Sans'; src: url('/fonts/bitrecruit-sans.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 118%; font-display: swap; }
+@font-face { font-family: 'BitRecruit Fallback'; src: local('Arial'), local('Liberation Sans'), local('Roboto'); size-adjust: 103%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  --bg: #ffffff; --ground: #f0f3f8; --raised: #f6f8fb; --hover: #e9eef6; --ink: #111b30; --ink-2: #505d76; --line: #dbe1eb; --line-2: #8a96ab;
+  --main: #1746c7; --main-2: #10369f; --on-main: #ffffff; --soft: #e5ecfd; --soft-line: #a9c0f4; --link: #1746c7;
+  --good: #0a7347; --good-soft: #dcf4e6; --miss: #a01c58; --miss-soft: #fde8f0; --bad: #b4232a; --bad-soft: #fdeaea;
+  --band: #1746c7; --band-2: #10369f; --band-ink: #ffffff; --band-soft: #dce6ff; --lemon: #ffe14d; --on-lemon: #241d00;
+  --shadow-1: 0 1px 2px rgb(17 27 48 / .08); --shadow-2: 0 2px 6px rgb(17 27 48 / .08), 0 14px 36px rgb(17 27 48 / .16);
+  --sans: 'BitRecruit Sans', 'BitRecruit Fallback', system-ui, sans-serif;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #1c2433; --ground: #141b28; --raised: #232d3f; --hover: #2d384d; --ink: #eef2f9; --ink-2: #b0bbce; --line: #364259; --line-2: #7788a5;
+  --main: #93b2ff; --main-2: #b1c7ff; --on-main: #0d1c42; --soft: #293b66; --soft-line: #5273bd; --link: #a5bfff;
+  --good: #74dca8; --good-soft: #1d4435; --miss: #ffa6c9; --miss-soft: #4d2739; --bad: #ff9b9b; --bad-soft: #4e2a2f;
+  --band: #1c3f9e; --band-2: #17347f; --band-ink: #ffffff; --band-soft: #d3dfff;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .3); --shadow-2: 0 2px 6px rgb(0 0 0 / .3), 0 14px 36px rgb(0 0 0 / .45);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+html.locked { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+ul, ol { list-style: none; padding: 0; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; }
+h1, h2, .wide-type { font-stretch: 114%; letter-spacing: -.022em; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+/* Headings and panels focused by script are places, not controls. */
+[tabindex='-1']:focus, [tabindex='-1']:focus-visible { outline: none; }
+::selection { background: var(--lemon); color: var(--on-lemon); }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(100% - 40px, 1240px); margin-inline: auto; }
+.muted { color: var(--ink-2); }
+.num { font-variant-numeric: proportional-nums lining-nums; letter-spacing: -.005em; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--main); color: var(--on-main); }
+.skip:focus { top: 12px; }
+@media (max-width: 480px) { .wrap { width: calc(100% - 32px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
+.a11yp-motion *, .a11yp-motion *::before { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+@media print { header, footer, .noprint { display: none !important; } }
+/* A hidden tooltip next to the right edge must not make a narrow page scroll sideways; clip leaves sticky parts working. */
+main { overflow-x: clip; }

@@ -1,203 +1,109 @@
 <p align="center">
-  <a href="https://bitrecruit.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="BitRecruit: web platform. IT Career Platform - a modern, fully frontend IT job board that runs without a backend" width="100%"></a>
+  <a href="https://bitrecruit.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="BitRecruit: an IT job board that starts with your skills" width="100%"></a>
 </p>
 
 # BitRecruit
 
-> 🚀 **IT Career Platform** - a modern, fully frontend IT job board that runs without a backend
+> An IT job board that starts with your skills
 
-**BitRecruit** is a modern IT job board platform built with Next.js 13, React 18, Mantine UI and Tailwind CSS. It ships with built-in mock data — 48 realistic job offers generated at build time — so the whole application runs client-side with no server required.
+**BitRecruit** is a demonstration job board. You pick what you work with, and the offers sort themselves: you have it all, one skill away, two skills away. Next to the list there is a comparison of two offers, a calculator of B2B against an employment contract, and a board for your own applications.
 
-The project demonstrates a filterable, sortable and paginated job listing built on the Next.js App Router, with Zustand for state, React Query for data access and a dark emerald-cyan design, exported as a fully static site.
+The offers, companies and amounts are invented. The tools, the advice and the code are real. There is no server and no account: the site is a set of files, and what you enter stays in your browser.
 
-![Next.js](https://img.shields.io/badge/Next.js-13.5-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
-![Mantine](https://img.shields.io/badge/Mantine-7-339AF0?logo=mantine&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://bitrecruit.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://bitrecruit.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Changelog](CHANGELOG.md)
 
----
+## Features
 
-## 🎯 Key Features
+- **Living board**: change a skill and the cards move to their new column. A hint names the skill that would open the most offers.
+- **Offer list**: search that knows other spellings (`k8s`, `postgres`) and works without accents, filters with a count next to every option, a preview beside the list and a filter sheet on the phone. The address holds the filters, so a view can be shared.
+- **Offer page**: required and welcome skills against yours, take-home estimate, similar offers.
+- **Comparison**: two offers side by side, with B2B and employment brought to one figure.
+- **Calculator**: B2B or an employment contract in Poland in 2026, with tax form, ZUS, days off and costs. Simplified, and it says what it leaves out.
+- **Application tracker**: five columns, drag or menu, notes, next step, backup to a file and import.
+- **Pages to read**: 12 technologies, 10 roles and 4 guides with requirements by level, interview questions and answers.
+- **Two languages and two themes**, an accessibility panel, and work without a connection after the first visit.
 
-- 🔍 **Filter offers** — by technology, category, seniority, and salary range
-- 📄 **Pagination** — navigate through pages of results
-- 📊 **Sorting** — by date posted (newest / oldest)
-- 🎨 **Grid / List view** — toggle between display modes
-- 💰 **Salary display** — dedicated salary presentation per offer
-- 🌙 **Dark theme** — emerald-cyan color palette
-- 📱 **Responsive** — adapts to various screen sizes
-- ⚡ **Static export** — fully client-side, no server needed
-- 💾 **Mock data** — 48 realistic job offers generated at build time
+## Screenshots
 
----
+| Home | Offers |
+| --- | --- |
+| ![The board with skills on the left and offers in three columns](docs/screenshots/home.webp) | ![The offer list with filters and a preview](docs/screenshots/offers.webp) |
 
-## 🖼️ Screenshots
+| Comparison | Calculator |
+| --- | --- |
+| ![Two offers side by side with take-home pay](docs/screenshots/compare.webp) | ![The calculator of B2B and employment in the dark theme](docs/screenshots/calculator.webp) |
 
-| Home page | Job offers |
-|---|---|
-| ![The BitRecruit home page with the hero section and call to action](docs/screenshots/home.webp) | ![The job offers listing with filters, salary info and grid/list views](docs/screenshots/offers.webp) |
+| Application tracker | A technology page |
+| --- | --- |
+| ![The tracker with five columns](docs/screenshots/tracker.webp) | ![The React page with pay ranges of the sample offers](docs/screenshots/technology.webp) |
 
-A dark-themed job board showing developer roles with filters, pagination, salary info, and grid/list views.
-
----
-
-## 🧩 Modules
-
-| Module | Description | Stack |
+| Phone | Phone, offers | Phone, tracker |
 | --- | --- | --- |
-| **Filters** | Sidebar filter panel for technology, category, seniority and salary | `src/components/Filters` |
-| **JobOffers** | Offer list, card, grid/list toggle, header controls and pagination | `src/components/JobOffers*`, `JobOffer`, `JobOfferSalary` |
-| **Hero / Header** | Landing hero with CTA and the top navigation bar | `src/components/Hero`, `src/components/Header` |
-| **Providers** | Job offers context, React Query provider and the Mantine theme registry | `src/providers` |
-| **Services** | Data access layer over the mock dataset | `src/services/jobOffersService.ts` |
-| **Data** | Build-time mock generator producing 48 offers | `src/data/mockData.ts` |
-| **Utils** | Offer helpers, query-string handling, technology metadata, UUIDs | `src/utils` |
-
----
-
-## 🎬 Demo
+| ![The home page on a phone](docs/screenshots/phone-home.webp) | ![The offer list on a phone](docs/screenshots/phone-offers.webp) | ![The tracker on a phone in the dark theme](docs/screenshots/phone-tracker.webp) |
 
 <p align="center">
-  <img src="docs/readme/demo.webp" alt="BitRecruit: a short scroll through the live site" width="80%">
+  <img src="docs/readme/demo.webp" alt="Skills are added one by one and the offers move between the columns" width="80%">
 </p>
 
----
+## Getting started
 
-## 🛠️ Technology Stack
-
-### Frontend
-
-- **Next.js 13.5** — React framework with the App Router
-- **React 18** — UI library with Suspense
-- **TypeScript 5** — Static type checking
-- **Mantine 7** — UI components (Button, Modal, Pagination, etc.), with `@mantine/hooks`
-- **Tailwind CSS 3** — Utility-first CSS framework
-- **SCSS Modules** — Scoped component styles via `sass`
-- **Tabler Icons** and **devicon** — Iconography and technology logos
-- **react-world-flags** — Country flags
-
-### State & Data
-
-- **Zustand** — State management
-- **TanStack React Query 5** — Data fetching and caching
-- **Day.js** — Date formatting
-- **query-string** — URL query parameter handling
-
-### Infrastructure
-
-- **GitHub Actions** — Automatic deployment to GitHub Pages on every push to `main`
-- **GitHub Pages** — Static hosting on a custom domain via `public/CNAME`
-- **Static export** — `output: "export"` with unoptimized images
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** >= 18.x
-- **npm** >= 9.x (or yarn / pnpm)
-
-### 1. Clone the Repository
+Node.js 24 is used in the deployment; 22.18 is the oldest version that runs the tests.
 
 ```bash
 git clone https://github.com/dawidolko/BitRecruit-Platform-NextJS.git
 cd BitRecruit-Platform-NextJS
-```
-
-### 2. Install Dependencies
-
-```bash
 npm install
-```
-
-### 3. Run
-
-```bash
 npm run dev
 ```
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
+The site opens at [http://localhost:3000](http://localhost:3000). It needs no settings.
 
-Production build:
-
-```bash
-npm run build
-npm start
-```
-
-Linting:
-
-```bash
-npm run lint
-```
-
-### Configuration
-
-Copy [`.env.example`](.env.example) to `.env.local` if you want to point the service layer at a real backend:
-
-| Variable | Purpose |
+| Command | What it does |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | API URL for the job offers backend. The app runs on built-in mock data without it. |
+| `npm run build` | Writes the static site to `out/` |
+| `npm run serve` | Serves `out/` the way GitHub Pages does |
+| `npm run verify` | Types, lint, unit tests, build and a check of the export |
+| `npm run test:browser` | Clicks through the export in a headless browser (needs playwright-core and axe-core on the machine) |
+| `npm run images` | Draws the pictures in menus, share previews, icons and this file from the running site |
 
----
-
-## ♿ Accessibility
-
-An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
-
----
-
-## 📁 Project Structure
+## Architecture
 
 ```
-BitRecruit-Platform-NextJS/
-├── .github/workflows/      # GitHub Pages deployment
-├── docs/screenshots/       # README imagery
-├── public/                 # CNAME, favicons, logos, background
-└── src/
-    ├── app/                # Next.js App Router (layout, page, loading, error, icons)
-    ├── components/         # React components
-    │   ├── Filters/            # Sidebar filter panel
-    │   ├── Header/             # Top navigation bar
-    │   ├── Hero/               # Hero section with CTA
-    │   ├── JobOffer/           # Single job offer card
-    │   ├── JobOffers/          # Job offers list
-    │   ├── JobOffersGrid/      # Grid/list view toggle
-    │   ├── JobOffersHeader/    # Sorting & layout controls
-    │   ├── JobOfferSalary/     # Salary display
-    │   └── JobOffersPagination/# Pagination
-    ├── css/                # Global styles (SCSS)
-    ├── data/               # Mock data generator
-    ├── fonts/              # Local fonts
-    ├── providers/          # Context providers (JobOffers, Query, Theme)
-    ├── services/           # Service layer (data access)
-    └── utils/              # Helper functions
+src/
+├── app/            # Addresses: (en) and (pl) with their own layouts, sitemap, robots, llms.txt, 404
+├── content/        # Texts of the pages in both languages
+├── lib/            # Logic without the interface: match, filters, search, pay, tracker, addresses, metadata
+└── components/     # Pages and tools
+    └── ui/         # The control set: button, select, menu, combobox, fields, dialog, toast, icons
+tests/              # Unit tests, a check of the export, a browser check
+scripts/            # Local server, pictures, font
+docs/seo.md         # Which page answers which search
 ```
 
----
+- **Static export.** Every page is written during the build with its full text. Next.js serves nothing at run time.
+- **State in the browser.** Skills, applications and the comparison are small stores over `localStorage`, read with `useSyncExternalStore`, so tabs stay in step.
+- **The match.** Required skills weigh twice as much as welcome ones. `src/lib/match.ts` is the single source for the board, the list and the offer page.
+- **No interface library.** Popups use the Popover API and windows use `<dialog>`. The only dependencies are Next.js and React.
+- **Sample offers** live in `src/lib/offers.ts`. They have an age in days instead of a date, and their pages are kept out of search results.
 
-## 🚢 Deployment
+## Accessibility
 
-The project uses **GitHub Actions** to automatically deploy to GitHub Pages on every push to `main`.
+The site is written for WCAG 2.2 AA and checked with axe-core on the main pages in both themes. Everything works from the keyboard, and the tracker can be used without dragging. A panel changes text size, contrast, font and motion; it is an addition and does not replace accessible markup.
 
-See: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+## Deployment
 
-The site is served from a custom domain configured through [`public/CNAME`](public/CNAME).
+A push to `main` runs [the workflow](.github/workflows/deploy.yml): types, lint, tests, build, a check of the export, then GitHub Pages under the address in [`public/CNAME`](public/CNAME).
 
----
+## License
 
-## 📄 License
+[MIT](LICENSE). The font, the logos of technologies and the icons keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
-This project is licensed under the [MIT License](LICENSE). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Dawid Olko** · Fullstack / AI Developer
 

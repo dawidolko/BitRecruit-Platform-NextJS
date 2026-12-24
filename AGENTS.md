@@ -1,56 +1,41 @@
 # AGENTS.md
 
-Guide for agents working on BitRecruit. Add a section per area as conventions
-emerge — do not pad sections with content that is not established yet.
+Guide for agents working on BitRecruit. Keep it short and change it together with the code.
 
 ## What this project is
 
-A frontend-only IT job board built with Next.js App Router, React 18,
-TypeScript, Mantine and Tailwind. It ships with generated mock data and needs no
-backend.
+A demonstration IT job board: a static Next.js 16 site (App Router, React 19, TypeScript, plain CSS) with invented offers and tools that really work. Read [README.md](README.md) first for the features, the structure and the commands.
 
-Read [README.md](README.md) first — it documents the architecture and the
-commands used day to day.
+## Rules that are easy to break
 
-## Language
+- **Everything is an example.** Offers, companies and amounts are invented and the page says so. Never add `JobPosting` data, reviews, user counts or market statistics.
+- **Two languages in step.** Every text exists in `en` and `pl`; `tests/content.test.ts` fails when one side lacks a part. Code, comments and commits are in English.
+- **Addresses come from `src/lib/routes.ts`.** Do not write a path by hand. A changed address needs a redirect page.
+- **Offers have an age (`days`), not a date,** so the board never goes stale.
+- **Nothing leaves the browser.** No requests to other servers, no analytics; the policy in `src/app/shell.tsx` blocks them.
+- **The rates of the calculator** are in `src/lib/pay.ts`, with the year. Change the notes on the calculator page together with them.
 
-**UI copy and code comments are English.** Labels, buttons, validation messages,
-page titles, empty states and error text are all English. User-supplied data is
-rendered exactly as entered and never normalised.
+## Look
+
+- The controls are in `src/components/ui`. Use them; do not style a new button or field on a page.
+- Colours are the variables in `src/app/globals.css`, designed for both themes. Yellow marks one thing on a screen, green means "you have it", pink means "missing".
+- The row of small squares counts required skills. It is not decoration.
+- Controls are 32, 36, 40 or 44 px high and at least 44 px on a touch screen.
 
 ## Comments
 
-Comments explain **why**, not what. The code already says what it does.
-
-- Use multi-line block comments for anything that needs explaining; avoid
-  trailing one-line comments tacked onto the end of a statement.
-- A comment that restates the code is deleted rather than reworded.
-- Document the constraint, the trade-off or the failure mode that made the code
-  look the way it does — that is the part a reader cannot recover from the code.
+One header comment per file says what the file is for. Other comments explain why: the constraint, the trade-off or the failure behind the code. Delete a comment that repeats the code.
 
 ## Accessibility
 
-Non-negotiable, and cheap if you keep to the existing components:
-
-- Never remove the global `:focus-visible` outline.
-- Decorative icons are `aria-hidden="true"`; a meaningful icon gets a
-  visually-hidden text equivalent.
-- One `<h1>` per page and no skipped heading levels.
-- Every page has `<header>`, `<nav>`, `<main id="main-content">` and `<footer>`,
-  with a skip link as the first focusable element.
-- Every form control has an associated label; errors use `role="alert"`.
-- Honour `prefers-reduced-motion`.
-
-## Static export
-
-The site is exported as static files and served from GitHub Pages. Anything
-that needs a server at request time will not work. In particular, any value
-passed in at build time is compiled into the public bundle — a build-time
-"secret" is readable by anyone who opens the page.
+- Focus stays visible on everything that can be pressed, and every action works from the keyboard.
+- One `h1` per page and no skipped heading levels.
+- Decorative icons are `aria-hidden`; an icon button has a label.
+- Errors use `role="alert"`; `prefers-reduced-motion` switches movement off.
 
 ## Before finishing
 
-- [ ] `npm run build` succeeds and the export is complete.
-- [ ] Keyboard focus is visible on every interactive element.
-- [ ] No secrets committed.
-- [ ] Copy is English.
+- [ ] `npm run verify` passes (types, lint, tests, build, export check).
+- [ ] `npm run test:browser` passes after a change of the interface.
+- [ ] Both themes, both languages and a 360 px wide phone were looked at.
+- [ ] `npm run images` was run when the look of a pictured part changed.
