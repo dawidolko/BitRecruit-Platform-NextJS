@@ -4,7 +4,7 @@
 
 # BitRecruit
 
-> 🚀 **IT Career Platform** - a modern, fully frontend IT job board that runs without a backend
+> **IT Career Platform** - a modern, fully frontend IT job board that runs without a backend
 
 **BitRecruit** is a modern IT job board platform built with Next.js 16, React 18, Mantine UI and Tailwind CSS. It ships with built-in mock data — 48 realistic job offers generated at build time — so the whole application runs client-side with no server required.
 
@@ -17,25 +17,21 @@ The project demonstrates a filterable, sortable and paginated job listing built 
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://bitrecruit.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://bitrecruit.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
+## Features
 
-## 🎯 Key Features
+- **Filter offers**: by technology, category, seniority, and salary range
+- **Pagination**: navigate through pages of results
+- **Sorting**: by date posted (newest / oldest)
+- **Grid / List view**: toggle between display modes
+- **Salary display**: dedicated salary presentation per offer
+- **Dark theme**: emerald-cyan color palette
+- **Responsive**: adapts to various screen sizes
+- **Static export**: fully client-side, no server needed
+- **Mock data**: 48 realistic job offers generated at build time
 
-- 🔍 **Filter offers** — by technology, category, seniority, and salary range
-- 📄 **Pagination** — navigate through pages of results
-- 📊 **Sorting** — by date posted (newest / oldest)
-- 🎨 **Grid / List view** — toggle between display modes
-- 💰 **Salary display** — dedicated salary presentation per offer
-- 🌙 **Dark theme** — emerald-cyan color palette
-- 📱 **Responsive** — adapts to various screen sizes
-- ⚡ **Static export** — fully client-side, no server needed
-- 💾 **Mock data** — 48 realistic job offers generated at build time
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Home page | Job offers |
 |---|---|
@@ -43,9 +39,7 @@ The project demonstrates a filterable, sortable and paginated job listing built 
 
 A dark-themed job board showing developer roles with filters, pagination, salary info, and grid/list views.
 
----
-
-## 🧩 Modules
+## Modules
 
 | Module | Description | Stack |
 | --- | --- | --- |
@@ -57,43 +51,37 @@ A dark-themed job board showing developer roles with filters, pagination, salary
 | **Data** | Build-time mock generator producing 48 offers | `src/data/mockData.ts` |
 | **Utils** | Offer helpers, query-string handling, technology metadata, UUIDs | `src/utils` |
 
----
-
-## 🎬 Demo
+## Demo
 
 <p align="center">
   <img src="docs/readme/demo.webp" alt="BitRecruit: a short scroll through the live site" width="80%">
 </p>
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
-- **Next.js 16** — React framework with the App Router
-- **React 18** — UI library with Suspense
-- **TypeScript 5** — Static type checking
-- **Mantine 7** — UI components (Button, Modal, Pagination, etc.), with `@mantine/hooks`
-- **Tailwind CSS 3** — Utility-first CSS framework
-- **SCSS Modules** — Scoped component styles via `sass`
+- **Next.js 16**: React framework with the App Router
+- **React 18**: UI library with Suspense
+- **TypeScript 5**: Static type checking
+- **Mantine 7**: UI components (Button, Modal, Pagination, etc.), with `@mantine/hooks`
+- **Tailwind CSS 3**: Utility-first CSS framework
+- **SCSS Modules**: Scoped component styles via `sass`
 - **Tabler Icons** and **devicon** — Iconography and technology logos
 
 ### State & Data
 
-- **React context** — State of the offers, the filters and the pages
-- **Day.js** — Date formatting
-- **query-string** — URL query parameter handling
+- **React context**: State of the offers, the filters and the pages
+- **Day.js**: Date formatting
+- **query-string**: URL query parameter handling
 
 ### Infrastructure
 
-- **GitHub Actions** — Automatic deployment to GitHub Pages on every push to `main`
-- **GitHub Pages** — Static hosting on a custom domain via `public/CNAME`
-- **Static export** — `output: "export"` with unoptimized images
+- **GitHub Actions**: Automatic deployment to GitHub Pages on every push to `main`
+- **GitHub Pages**: Static hosting on a custom domain via `public/CNAME`
+- **Static export**: `output: "export"` with unoptimized images
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -142,15 +130,11 @@ Copy [`.env.example`](.env.example) to `.env.local` if you want to point the ser
 | --- | --- |
 | `NEXT_PUBLIC_API_URL` | API URL for the job offers backend. The app runs on built-in mock data without it. |
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 An accessibility panel in the corner of every page changes text size, contrast, font and motion, and remembers the choice on the device. It sits on top of the markup and does not replace accessible markup.
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 BitRecruit-Platform-NextJS/
@@ -177,9 +161,7 @@ BitRecruit-Platform-NextJS/
     └── utils/              # Helper functions
 ```
 
----
-
-## 🚢 Deployment
+## Deployment
 
 The project uses **GitHub Actions** to automatically deploy to GitHub Pages on every push to `main`.
 
@@ -187,16 +169,16 @@ See: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 
 The site is served from a custom domain configured through [`public/CNAME`](public/CNAME).
 
----
+## Support
 
-## 📄 License
+If BitRecruit was useful to you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko).
 
-This project is licensed under the [MIT License](LICENSE). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
+## License
 
----
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). Fonts and other third-party material keep their own licences, listed in [CREDITS.md](CREDITS.md).
 
-## 👨‍💻 Author
+## Author
 
-**Dawid Olko** · Fullstack / AI Developer
+**Dawid Olko**, Fullstack / AI Developer
 
-[Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
