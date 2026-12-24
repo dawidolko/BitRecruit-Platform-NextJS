@@ -1,14 +1,14 @@
 {
   "id": "/",
-  "name": "BitRecruit — IT Career Platform",
+  "name": "BitRecruit",
   "short_name": "BitRecruit",
-  "description": "Browse developer roles by technology, seniority and salary.",
+  "description": "Example IT offers ranked by your skills, a comparison of contracts and an application tracker.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0c0a09",
-  "theme_color": "#0c0a09",
+  "background_color": "#ffffff",
+  "theme_color": "#1746c7",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -27,6 +27,16 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Offers",
+      "url": "/offers/"
+    },
+    {
+      "name": "Application tracker",
+      "url": "/job-application-tracker/"
     }
   ]
 }

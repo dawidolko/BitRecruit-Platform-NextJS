@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bitrecruit.dawidolko.pl/sitemap.xml
