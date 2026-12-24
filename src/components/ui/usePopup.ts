@@ -37,6 +37,8 @@ export function usePopup<A extends HTMLElement = HTMLButtonElement, P extends HT
     if (!open) return;
     const outside = (event: Event) => {
       const target = event.target as Node;
+      // Pressing plain text inside the popup moves the focus to the page's main area, which holds the popup: that is not leaving it.
+      if (event.type === 'focusin' && target.contains(popup.current)) return;
       if (!popup.current?.contains(target) && !anchor.current?.contains(target)) setOpen(false);
     };
     const key = (event: KeyboardEvent) => {
