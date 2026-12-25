@@ -4,6 +4,14 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.0.2 (2026-12-25)
+
+Offers come first on a phone.
+
+- On a phone the offers stand before the filters.
+- A clearer title and description of the page, and dates without a stale year.
+- Next.js 16.4.6.
+
 ## 2.0.1 (2026-12-24)
 
 This release describes BitRecruit as it is published now.
