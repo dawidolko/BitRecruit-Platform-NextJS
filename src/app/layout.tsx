@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "https://bitrecruit.dawidolko.pl/og-image.png",
         width: 1200,
         height: 630,
-        alt: "BitRecruit: an IT job board for developers",
+        alt: "Job offers on BitRecruit with seniority and salary ranges, beside the filters",
       },
     ],
   },
