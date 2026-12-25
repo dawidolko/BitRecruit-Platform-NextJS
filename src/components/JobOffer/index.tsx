@@ -1,4 +1,3 @@
-import Link from "next/link";
 import dayjs from "dayjs";
 import {
   IconCalendar,
@@ -38,7 +37,7 @@ export default function JobOffer({ offer }: { offer: any }) {
 
   return (
     <div className={s.offer}>
-      <Link href={"#"} className={s.offerHeader}>
+      <div className={s.offerHeader}>
         <div className={s.headerLeft}>
           <div
             className={s.technologyIcon}
@@ -56,7 +55,7 @@ export default function JobOffer({ offer }: { offer: any }) {
             <IconMapPin size="10" /> PL
           </span>
         </div>
-      </Link>
+      </div>
       <div className={s.salaries}>
         <div className={s.seniority}>
           {seniorityLevelToText(offer.seniority)}

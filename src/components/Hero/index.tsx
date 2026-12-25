@@ -1,5 +1,5 @@
-import { Button, Group } from "@mantine/core";
-import { IconApps, IconUserDollar } from "@tabler/icons-react";
+import { Button } from "@mantine/core";
+import { IconApps } from "@tabler/icons-react";
 
 import s from "./styles.module.scss";
 
@@ -17,15 +17,12 @@ export default function Hero() {
       <p className={s.description}>
         Developer jobs in Poland with the salary range in every offer. Filter by technology, seniority and pay.
       </p>
-      <Group>
-        <Button rightSection={<IconApps size={14} />}>Explore offers</Button>
-        <Button
-          color="white"
-          variant="outline"
-          rightSection={<IconUserDollar size={14} />}>
-          Employer dashboard
-        </Button>
-      </Group>
+      <Button
+        component="a"
+        href="#main-start"
+        rightSection={<IconApps size={14} />}>
+        Explore offers
+      </Button>
     </div>
   );
 }
