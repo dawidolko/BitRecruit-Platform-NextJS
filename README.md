@@ -119,7 +119,7 @@ npm run build
 npm start
 ```
 
-Linting:
+Type check:
 
 ```bash
 npm run typecheck
