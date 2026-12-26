@@ -1,122 +1,279 @@
 "use client";
 
-import { useState } from "react";
+/*
+ * Filter panel beside the offers and the "All filters" dialog with the same
+ * groups. On a narrow screen only the button of the dialog is shown, so the
+ * dialog has to offer every group of the panel.
+ *
+ * Categories, technologies, salary, seniority and work mode start expanded,
+ * because a closed group reads as an empty one. Locations and companies start
+ * closed to keep the panel close to the length of the list, and open by
+ * themselves when their filter is set from the menu or the address.
+ */
+import { useEffect, useState, type ReactNode } from "react";
 import {
-  Button,
-  Collapse,
-  Modal,
-  Checkbox,
-  Loader,
-  ScrollArea,
   Box,
-  RangeSlider,
+  Button,
+  Checkbox,
+  Collapse,
   Group,
   Input,
+  Modal,
+  RangeSlider,
+  ScrollArea,
   Space,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import {
+  IconAdjustments,
   IconChevronRight,
   IconChevronUp,
-  IconAdjustments,
   IconX,
 } from "@tabler/icons-react";
 
-import { SeniorityTypes, useJobOffers } from "@/providers/JobOffersContext";
-import { getCategories, getTechnologies } from "@/services/jobOffersService";
+import {
+  useJobOffers,
+  type ListFilter,
+  type SearchFilters,
+} from "@/providers/JobOffersContext";
+import {
+  getCategories,
+  getCities,
+  getCompanies,
+  getSeniorities,
+  getTechnologies,
+  getWorkModes,
+  type FilterOption,
+} from "@/services/jobOffersService";
 
 import s from "./styles.module.scss";
 
-type Category = {
-  name: string;
-  label: string;
-  id: string;
+const MAX_SALARY = 50000;
+
+type ListGroup = {
+  filter: ListFilter;
+  title: string;
+  options: FilterOption[];
+  scrolls?: boolean;
+  startsClosed?: boolean;
 };
 
-type Technology = Category;
+const categories: ListGroup = {
+  filter: "categories",
+  title: "Categories",
+  options: getCategories(),
+  scrolls: true,
+};
 
-type SeniortyOptions = Array<{
-  value: SeniorityTypes;
-  label: string;
-}>;
+const technologies: ListGroup = {
+  filter: "technologies",
+  title: "Technologies",
+  options: getTechnologies(),
+  scrolls: true,
+};
 
-const seniorityOptions: SeniortyOptions = [
-  {
-    value: 1,
-    label: "Junior",
-  },
-  {
-    value: 2,
-    label: "Mid",
-  },
-  {
-    value: 3,
-    label: "Senior",
-  },
-  {
-    value: 4,
-    label: "Principal",
-  },
+const seniority: ListGroup = {
+  filter: "seniorities",
+  title: "Seniority",
+  options: getSeniorities(),
+};
+
+const workMode: ListGroup = {
+  filter: "workModes",
+  title: "Work mode",
+  options: getWorkModes(),
+};
+
+const locations: ListGroup = {
+  filter: "cities",
+  title: "Locations",
+  options: getCities(),
+  startsClosed: true,
+};
+
+const companies: ListGroup = {
+  filter: "companies",
+  title: "Companies",
+  options: getCompanies(),
+  scrolls: true,
+  startsClosed: true,
+};
+
+const dialogGroups = [
+  categories,
+  technologies,
+  seniority,
+  workMode,
+  locations,
+  companies,
 ];
 
-const technologiesData = getTechnologies();
-const categoriesData = getCategories();
+function OptionList({ filter, options }: ListGroup) {
+  const { filters, setFilters } = useJobOffers();
+  const chosen = filters[filter];
+
+  const toggle = (name: string) =>
+    setFilters({
+      [filter]: chosen.includes(name)
+        ? chosen.filter((current) => current !== name)
+        : [...chosen, name],
+    });
+
+  return (
+    <Box className={s.groupList}>
+      {options.map((option) => (
+        <Checkbox
+          key={option.id}
+          label={option.label}
+          value={option.name}
+          checked={chosen.includes(option.name)}
+          onChange={() => toggle(option.name)}
+        />
+      ))}
+    </Box>
+  );
+}
+
+function PanelGroup({
+  filter,
+  title,
+  startsClosed = false,
+  children,
+}: {
+  filter: keyof SearchFilters;
+  title: string;
+  startsClosed?: boolean;
+  children: ReactNode;
+}) {
+  const { hasFilter, clearFilter } = useJobOffers();
+  const [opened, { open, toggle }] = useDisclosure(!startsClosed);
+  const active = hasFilter(filter);
+  const name = title.toLowerCase();
+
+  useEffect(() => {
+    if (active) open();
+  }, [active]);
+
+  return (
+    <div className={s.group}>
+      <header className={s.groupHeader}>
+        <div className={s.groupLeft}>
+          <h2 className={s.groupTitle}>{title}</h2>
+          {active && (
+            <Button
+              color="red"
+              size="compact-xs"
+              variant="outline"
+              aria-label={`Clear ${name} filters`}
+              onClick={() => clearFilter(filter)}
+            >
+              <IconX size={14} />
+            </Button>
+          )}
+        </div>
+        <div className={s.groupButtons}>
+          <Button
+            size="compact-sm"
+            variant="transparent"
+            className={s.groupButton}
+            aria-label={`Toggle ${name} filters`}
+            aria-expanded={opened}
+            onClick={toggle}
+          >
+            <IconChevronUp
+              className={`${s.groupToggleIcon} ${opened ? s.groupToggleIconOpened : ""}`}
+            />
+          </Button>
+        </div>
+      </header>
+      <Collapse in={opened}>
+        <div className={s.groupContent}>{children}</div>
+      </Collapse>
+    </div>
+  );
+}
+
+function ListPanelGroup({ group }: { group: ListGroup }) {
+  const list = <OptionList {...group} />;
+
+  return (
+    <PanelGroup
+      filter={group.filter}
+      title={group.title}
+      startsClosed={group.startsClosed}
+    >
+      {group.scrolls ? (
+        <ScrollArea h={300} offsetScrollbars>
+          {list}
+        </ScrollArea>
+      ) : (
+        list
+      )}
+    </PanelGroup>
+  );
+}
 
 export default function Filters() {
   const {
     filters: {
-      technologies,
-      categories,
-      seniorities,
       salary: { from, to },
     },
-    setTechnologies,
-    setCategories,
-    setSeniorities,
-    setSalary,
+    setFilters,
     hasFilters,
     clearFilters,
-    hasFilter,
-    clearFilter,
   } = useJobOffers();
 
   const [filtersOpened, { open: openFilters, close: closeFilters }] =
     useDisclosure(false);
-  // Every filter group starts expanded. Categories used to default to closed,
-  // which read as an empty, broken section next to the populated groups below.
-  const [categoriesOpened, { toggle: categoriesToggle }] = useDisclosure(true);
-  const [technologiesOpened, { toggle: technologiesToggle }] =
-    useDisclosure(true);
-  const [salaryOpened, { toggle: salaryToggle }] = useDisclosure(true);
-  const [seniorityOpened, { toggle: seniorityToggle }] = useDisclosure(true);
-
   const [salaryFrom, setSalaryFrom] = useState(from || 0);
-  const [salaryTo, setSalaryTo] = useState(to || 50000);
+  const [salaryTo, setSalaryTo] = useState(to || MAX_SALARY);
+
+  useEffect(() => {
+    setSalaryFrom(from || 0);
+    setSalaryTo(to || MAX_SALARY);
+  }, [from, to]);
 
   const applySalaryFilter = () => {
-    setSalary({ from: salaryFrom, to: salaryTo });
-    /*
-       Applying from inside the dialog should also dismiss it: the point of
-       pressing Apply is to go back and look at the results, and leaving the
-       overlay up hid them behind it.
-    */
+    setFilters({ salary: { from: salaryFrom, to: salaryTo } });
     closeFilters();
   };
 
-  const updateArray = <T,>(arr: T[], item: T) =>
-    arr.includes(item) ? arr.filter((curr) => curr !== item) : [...arr, item];
-
-  const updateTechnologies = (technology: string) => {
-    setTechnologies(updateArray(technologies, technology));
-  };
-
-  const updateCategories = (category: string) => {
-    setCategories(updateArray(categories, category));
-  };
-
-  const updateSeniorities = (seniority: SeniorityTypes) => {
-    setSeniorities(updateArray(seniorities, seniority));
-  };
+  const salaryFields = (
+    <>
+      <Group grow>
+        <Input.Wrapper label="From" size="xs">
+          <Input
+            size="xs"
+            value={salaryFrom}
+            onChange={(event) =>
+              setSalaryFrom(Number(event.currentTarget.value))
+            }
+          />
+        </Input.Wrapper>
+        <Input.Wrapper label="To" size="xs">
+          <Input
+            size="xs"
+            value={salaryTo}
+            onChange={(event) => setSalaryTo(Number(event.currentTarget.value))}
+          />
+        </Input.Wrapper>
+      </Group>
+      <Space h="sm" />
+      <RangeSlider
+        thumbFromLabel="Minimum salary"
+        thumbToLabel="Maximum salary"
+        value={[salaryFrom, salaryTo]}
+        onChange={(range) => {
+          setSalaryFrom(range[0]);
+          setSalaryTo(range[1]);
+        }}
+        min={0}
+        max={MAX_SALARY}
+      />
+      <Space h="sm" />
+      <Button onClick={applySalaryFilter}>Apply</Button>
+    </>
+  );
 
   return (
     <>
@@ -131,105 +288,25 @@ export default function Filters() {
           blur: 3,
         }}
         transitionProps={{ transition: "rotate-left" }}
-        title="All filters">
-        {/*
-          The dialog previously rendered nothing at all — "See all filters"
-          opened an empty box. It now mirrors the sidebar groups, which is what
-          the button promises and what the narrow layout depends on, since the
-          sidebar is hidden there.
-        */}
+        title="All filters"
+      >
         <Box className={s.modalContent}>
-          <section>
-            <h3 className={s.groupTitle}>Categories</h3>
-            <ScrollArea h={220} offsetScrollbars>
-              <Box className={s.groupList}>
-                {categoriesData.map((category: Category) => (
-                  <Checkbox
-                    key={category.id}
-                    label={category.label}
-                    value={category.name}
-                    checked={categories.includes(category.name)}
-                    onChange={() => updateCategories(category.name)}
-                  />
-                ))}
-              </Box>
-            </ScrollArea>
-          </section>
-
-          <Space h="md" />
-
-          <section>
-            <h3 className={s.groupTitle}>Technologies</h3>
-            <ScrollArea h={220} offsetScrollbars>
-              <Box className={s.groupList}>
-                {technologiesData.map((technology: Technology) => (
-                  <Checkbox
-                    key={technology.id}
-                    label={technology.label}
-                    value={technology.name}
-                    checked={technologies.includes(technology.name)}
-                    onChange={() => updateTechnologies(technology.name)}
-                  />
-                ))}
-              </Box>
-            </ScrollArea>
-          </section>
-
-          <Space h="md" />
-
-          <section>
-            <h3 className={s.groupTitle}>Seniority</h3>
-            <Box className={s.groupList}>
-              {seniorityOptions.map((option) => (
-                <Checkbox
-                  key={option.value}
-                  label={option.label}
-                  value={option.value}
-                  checked={seniorities.includes(option.value)}
-                  onChange={() => updateSeniorities(option.value)}
-                />
-              ))}
-            </Box>
-          </section>
-
-          <Space h="md" />
+          {dialogGroups.map((group) => (
+            <section key={group.filter} className={s.modalGroup}>
+              <h3 className={s.groupTitle}>{group.title}</h3>
+              {group.scrolls ? (
+                <ScrollArea h={220} offsetScrollbars>
+                  <OptionList {...group} />
+                </ScrollArea>
+              ) : (
+                <OptionList {...group} />
+              )}
+            </section>
+          ))}
 
           <section>
             <h3 className={s.groupTitle}>Salary</h3>
-            <Group grow>
-              <Input.Wrapper label="From" size="xs">
-                <Input
-                  size="xs"
-                  value={salaryFrom}
-                  onChange={(event) =>
-                    setSalaryFrom(Number(event.currentTarget.value))
-                  }
-                />
-              </Input.Wrapper>
-              <Input.Wrapper label="To" size="xs">
-                <Input
-                  size="xs"
-                  value={salaryTo}
-                  onChange={(event) =>
-                    setSalaryTo(Number(event.currentTarget.value))
-                  }
-                />
-              </Input.Wrapper>
-            </Group>
-            <Space h="sm" />
-            <RangeSlider
-              thumbFromLabel="Minimum salary"
-              thumbToLabel="Maximum salary"
-              value={[salaryFrom, salaryTo]}
-              onChange={(range) => {
-                setSalaryFrom(range[0]);
-                setSalaryTo(range[1]);
-              }}
-              min={0}
-              max={50000}
-            />
-            <Space h="sm" />
-            <Button onClick={applySalaryFilter}>Apply</Button>
+            {salaryFields}
           </section>
 
           <Space h="lg" />
@@ -255,7 +332,8 @@ export default function Filters() {
                   color="gray"
                   size="compact-xs"
                   variant="outline"
-                  onClick={clearFilters}>
+                  onClick={clearFilters}
+                >
                   Clear all
                 </Button>
               )}
@@ -267,212 +345,21 @@ export default function Filters() {
               leftSection={<IconAdjustments size={14} />}
               rightSection={<IconChevronRight size={14} />}
               onClick={openFilters}
-              fullWidth>
+              fullWidth
+            >
               See all filters
             </Button>
           </div>
         </div>
-        <div className={s.group}>
-          <header className={s.groupHeader}>
-            <div className={s.groupLeft}>
-              <h2 className={s.groupTitle}>Categories</h2>
-              {hasFilter("categories") && (
-                <Button
-                  color="red"
-                  size="compact-xs"
-                  variant="outline"
-                  aria-label="Clear categories filters"
-                  onClick={() => clearFilter("categories")}>
-                  <IconX size={14} />
-                </Button>
-              )}
-            </div>
-            <div className={s.groupButtons}>
-              <Button
-                size="compact-sm"
-                variant="transparent"
-                className={s.groupButton}
-                aria-label="Toggle categories filters"
-                onClick={categoriesToggle}>
-                <IconChevronUp
-                  className={`${s.groupToggleIcon} ${categoriesOpened ? s.groupToggleIconOpened : ""}`}
-                />
-              </Button>
-            </div>
-          </header>
-          <Collapse in={categoriesOpened}>
-            <div className={s.groupContent}>
-              <ScrollArea h={300} offsetScrollbars>
-                <Box className={s.groupList}>
-                  {categoriesData.map((category: Category) => (
-                    <Checkbox
-                      key={category.id}
-                      label={category.label}
-                      value={category.name}
-                      checked={categories.includes(category.name)}
-                      onChange={() => updateCategories(category.name)}
-                    />
-                  ))}
-                </Box>
-              </ScrollArea>
-            </div>
-          </Collapse>
-        </div>
-        <div className={s.group}>
-          <header className={s.groupHeader}>
-            <div className={s.groupLeft}>
-              <h2 className={s.groupTitle}>Technologies</h2>
-              {hasFilter("technologies") && (
-                <Button
-                  color="red"
-                  size="compact-xs"
-                  variant="outline"
-                  aria-label="Clear technologies filters"
-                  onClick={() => clearFilter("technologies")}>
-                  <IconX size={14} />
-                </Button>
-              )}
-            </div>
-            <div className={s.groupButtons}>
-              <Button
-                size="compact-sm"
-                variant="transparent"
-                className={s.groupButton}
-                aria-label="Toggle technologies filters"
-                onClick={technologiesToggle}>
-                <IconChevronUp
-                  className={`${s.groupToggleIcon} ${technologiesOpened ? s.groupToggleIconOpened : ""}`}
-                />
-              </Button>
-            </div>
-          </header>
-          <Collapse in={technologiesOpened}>
-            <div className={s.groupContent}>
-              <ScrollArea h={300} offsetScrollbars>
-                <Box className={s.groupList}>
-                  {technologiesData.map((technology: Technology) => (
-                    <Checkbox
-                      key={technology.id}
-                      label={technology.label}
-                      value={technology.name}
-                      checked={technologies.includes(technology.name)}
-                      onChange={() => updateTechnologies(technology.name)}
-                    />
-                  ))}
-                </Box>
-              </ScrollArea>
-            </div>
-          </Collapse>
-        </div>
-        <div className={s.group}>
-          <header className={s.groupHeader}>
-            <div className={s.groupLeft}>
-              <h2 className={s.groupTitle}>Salary</h2>
-              {hasFilter("salary") && (
-                <Button
-                  color="red"
-                  size="compact-xs"
-                  variant="outline"
-                  aria-label="Clear salary filters"
-                  onClick={() => clearFilter("salary")}>
-                  <IconX size={14} />
-                </Button>
-              )}
-            </div>
-            <div className={s.groupButtons}>
-              <Button
-                size="compact-sm"
-                variant="transparent"
-                className={s.groupButton}
-                aria-label="Toggle salary filters"
-                onClick={salaryToggle}>
-                <IconChevronUp
-                  className={`${s.groupToggleIcon} ${salaryOpened ? s.groupToggleIconOpened : ""}`}
-                />
-              </Button>
-            </div>
-          </header>
-          <Collapse in={salaryOpened}>
-            <div className={s.groupContent}>
-              <Group grow>
-                <Input.Wrapper label="From" size="xs">
-                  <Input
-                    size="xs"
-                    value={salaryFrom}
-                    onChange={(event) =>
-                      setSalaryFrom(Number(event.currentTarget.value))
-                    }></Input>
-                </Input.Wrapper>
-                <Input.Wrapper label="To" size="xs">
-                  <Input
-                    size="xs"
-                    value={salaryTo}
-                    onChange={(event) =>
-                      setSalaryTo(Number(event.currentTarget.value))
-                    }></Input>
-                </Input.Wrapper>
-              </Group>
-              <Space h="sm" />
-              <RangeSlider
-                thumbFromLabel="Minimum salary"
-                thumbToLabel="Maximum salary"
-                value={[salaryFrom, salaryTo]}
-                onChange={(range) => {
-                  setSalaryFrom(range[0]);
-                  setSalaryTo(range[1]);
-                }}
-                min={0}
-                max={50000}
-              />
-              <Space h="sm" />
-              <Button onClick={applySalaryFilter}>Apply</Button>
-            </div>
-          </Collapse>
-        </div>
-        <div className={s.group}>
-          <header className={s.groupHeader}>
-            <div className={s.groupLeft}>
-              <h2 className={s.groupTitle}>Seniority</h2>
-              {hasFilter("seniorities") && (
-                <Button
-                  color="red"
-                  size="compact-xs"
-                  variant="outline"
-                  aria-label="Clear seniorities filters"
-                  onClick={() => clearFilter("seniorities")}>
-                  <IconX size={14} />
-                </Button>
-              )}
-            </div>
-            <div className={s.groupButtons}>
-              <Button
-                size="compact-sm"
-                variant="transparent"
-                className={s.groupButton}
-                aria-label="Toggle seniority filters"
-                onClick={seniorityToggle}>
-                <IconChevronUp
-                  className={`${s.groupToggleIcon} ${seniorityOpened ? s.groupToggleIconOpened : ""}`}
-                />
-              </Button>
-            </div>
-          </header>
-          <Collapse in={seniorityOpened}>
-            <div className={s.groupContent}>
-              <Box className={s.groupList}>
-                {seniorityOptions.map((option) => (
-                  <Checkbox
-                    key={option.value}
-                    label={option.label}
-                    value={option.value}
-                    checked={seniorities.includes(option.value)}
-                    onChange={() => updateSeniorities(option.value)}
-                  />
-                ))}
-              </Box>
-            </div>
-          </Collapse>
-        </div>
+        <ListPanelGroup group={categories} />
+        <ListPanelGroup group={technologies} />
+        <PanelGroup filter="salary" title="Salary">
+          {salaryFields}
+        </PanelGroup>
+        <ListPanelGroup group={seniority} />
+        <ListPanelGroup group={workMode} />
+        <ListPanelGroup group={locations} />
+        <ListPanelGroup group={companies} />
       </div>
     </>
   );

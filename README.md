@@ -21,7 +21,10 @@ The project demonstrates a filterable, sortable and paginated job listing built 
 
 ## Features
 
-- **Filter offers**: by technology, category, seniority, and salary range
+- **Filter offers**: by technology, category, seniority, work mode, location, company and salary range
+- **Shareable address**: filters, sorting and page live in the query string, and back and forward work
+- **Working menu**: the header lists categories, technologies, locations and companies from the data, with the number of offers
+- **Saved offers**: kept in `localStorage`, with no account
 - **Pagination**: navigate through pages of results
 - **Sorting**: by date posted (newest / oldest)
 - **Grid / List view**: toggle between display modes
@@ -43,13 +46,13 @@ A dark-themed job board showing developer roles with filters, pagination, salary
 
 | Module | Description | Stack |
 | --- | --- | --- |
-| **Filters** | Sidebar filter panel for technology, category, seniority and salary | `src/components/Filters` |
+| **Filters** | Sidebar filter panel and dialog, and the line with the filters in force | `src/components/Filters`, `ActiveFilters` |
 | **JobOffers** | Offer list, card, grid/list toggle, header controls and pagination | `src/components/JobOffers*`, `JobOffer`, `JobOfferSalary` |
-| **Hero / Header** | Landing hero with CTA and the top navigation bar | `src/components/Hero`, `src/components/Header` |
+| **Hero / Header** | Landing hero with CTA and the top navigation bar with its dropdowns | `src/components/Hero`, `src/components/Header` |
 | **Providers** | Job offers context and the Mantine theme registry | `src/providers` |
 | **Services** | Data access layer over the mock dataset | `src/services/jobOffersService.ts` |
 | **Data** | Build-time mock generator producing 48 offers | `src/data/mockData.ts` |
-| **Utils** | Offer helpers, query-string handling, technology metadata, UUIDs | `src/utils` |
+| **Utils** | Offer helpers, saved offers, scrolling and focus, query-string handling, technology metadata, UUIDs | `src/utils` |
 
 ## Demo
 
@@ -144,6 +147,7 @@ BitRecruit-Platform-NextJS/
 └── src/
     ├── app/                # Next.js App Router (layout, page, loading, error, icons)
     ├── components/         # React components
+    │   ├── ActiveFilters/      # Number of offers and the filters in force
     │   ├── Filters/            # Sidebar filter panel
     │   ├── Header/             # Top navigation bar
     │   ├── Hero/               # Hero section with CTA

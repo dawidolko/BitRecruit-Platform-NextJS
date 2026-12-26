@@ -1,9 +1,16 @@
+/*
+ * Shell of every page: metadata, security policy, skip link, header and
+ * footer. The provider of the offers wraps the header too, because the menu
+ * sets the same filters as the panel beside the list. The structured data
+ * lets search engines describe the site without guessing from the page.
+ */
 import "@mantine/core/styles.css";
 
 import type { Metadata, Viewport } from "next";
 import { ColorSchemeScript } from "@mantine/core";
 
 import { figtreeBold, inter } from "./fonts";
+import { JobOffersProvider } from "@/providers/JobOffersContext";
 import ThemeRegistry from "@/providers/ThemeRegistry";
 
 import "@/css/mantine-theme.css";
@@ -83,10 +90,6 @@ export default function RootLayout({
           inter.variable,
           figtreeBold.variable,
         ].join(" ")}>
-        {/* First focusable element: lets keyboard and screen reader users jump
-            past the header navigation straight to the offer list. */}
-        {/* Structured data: lets search engines describe the site in results
-            rather than inferring it from a client-rendered page. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -107,8 +110,10 @@ export default function RootLayout({
         />
         <SkipLink />
         <ThemeRegistry>
-          <Header />
-          {children}
+          <JobOffersProvider>
+            <Header />
+            {children}
+          </JobOffersProvider>
           <footer className="site-footer">
             <SupportLinks />
             <p>

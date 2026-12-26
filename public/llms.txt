@@ -1,6 +1,6 @@
 # BitRecruit
 
-> BitRecruit is a demonstration IT job board by Dawid Olko: developer roles filterable by technology, seniority and salary. It is a frontend-only static site built with Next.js and mock data, so the listings are not real vacancies.
+> BitRecruit is a demonstration IT job board by Dawid Olko: developer roles filterable by technology, category, seniority, work mode, location, company and salary. It is a frontend-only static site built with Next.js and mock data, so the listings are not real vacancies and the companies are made up.
 
 ## Pages
 

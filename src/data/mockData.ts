@@ -1,3 +1,13 @@
+/*
+ * The sample offers and every list derived from them: categories,
+ * technologies, cities, companies and work modes, each with its number of
+ * offers. Offers are hardcoded, with no random ids or dates, so the exported
+ * HTML and the first client render are the same. All company names are made
+ * up. An offer with the city "Remote" has remote: 0 and no office, so it
+ * counts as a work mode and never as a city.
+ */
+import { remoteToText, seniorityLevelToText } from "@/utils/jobOffers";
+
 export interface JobOffer {
   id: string;
   title: string;
@@ -22,16 +32,11 @@ export interface Contract {
   currency: string;
 }
 
-export interface Technology {
+export interface FilterOption {
   id: string;
   name: string;
   label: string;
-}
-
-export interface Category {
-  id: string;
-  name: string;
-  label: string;
+  count: number;
 }
 
 const techNames = [
@@ -116,12 +121,11 @@ const techLabels: Record<string, string> = {
   sql: "SQL",
 };
 
-// All offers are fully hardcoded — no Math.random(), no uuid(), no Date()
 const allOffers: JobOffer[] = [
   {
     id: "offer-001",
     title: "Senior Frontend Developer",
-    company: "NovaTech Solutions",
+    company: "Otterquill Software",
     technology: { name: "react" },
     seniority: 3,
     remote: 5,
@@ -177,10 +181,10 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-003",
     title: "Full Stack Developer",
-    company: "DataForge Inc.",
+    company: "Kestrelloom Digital",
     technology: { name: "ts" },
     seniority: 2,
-    remote: 4,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-12T07:45:00.000Z",
     contracts: [
@@ -278,7 +282,7 @@ const allOffers: JobOffer[] = [
     company: "StackVenture",
     technology: { name: "azure" },
     seniority: 4,
-    remote: 5,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-01T10:30:00.000Z",
     contracts: [
@@ -296,7 +300,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-008",
     title: "QA Automation Engineer",
-    company: "NetPulse Corp.",
+    company: "Plumfjord Systems",
     technology: { name: "java" },
     seniority: 2,
     remote: 1,
@@ -345,7 +349,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-010",
     title: "Security Analyst",
-    company: "Elevate Software",
+    company: "Mossvektor Labs",
     technology: { name: ".net" },
     seniority: 2,
     remote: 2,
@@ -394,7 +398,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-012",
     title: "Java Spring Developer",
-    company: "TerraCode",
+    company: "Zephrabyte Works",
     technology: { name: "java" },
     seniority: 3,
     remote: 2,
@@ -443,10 +447,10 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-014",
     title: "Node.js Backend Developer",
-    company: "BrightNode",
+    company: "Brindlemoth Tech",
     technology: { name: "js" },
     seniority: 2,
-    remote: 4,
+    remote: 0,
     ua_supported: true,
     created_at: "2025-06-02T16:00:00.000Z",
     contracts: [
@@ -471,7 +475,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-015",
     title: "Angular Frontend Developer",
-    company: "SkyLedger Group",
+    company: "Fernwhistle Group",
     technology: { name: "angular" },
     seniority: 2,
     remote: 1,
@@ -492,7 +496,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-016",
     title: "iOS Developer",
-    company: "NovaTech Solutions",
+    company: "Otterquill Software",
     technology: { name: "kotlin" },
     seniority: 3,
     remote: 3,
@@ -541,10 +545,10 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-018",
     title: "Blockchain Developer",
-    company: "DataForge Inc.",
+    company: "Kestrelloom Digital",
     technology: { name: "ts" },
     seniority: 3,
-    remote: 5,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-15T07:00:00.000Z",
     contracts: [
@@ -614,7 +618,7 @@ const allOffers: JobOffer[] = [
     company: "StackVenture",
     technology: { name: "java" },
     seniority: 4,
-    remote: 5,
+    remote: 0,
     ua_supported: true,
     created_at: "2025-05-20T10:00:00.000Z",
     contracts: [
@@ -639,7 +643,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-022",
     title: "Platform Engineer",
-    company: "NetPulse Corp.",
+    company: "Plumfjord Systems",
     technology: { name: "golang" },
     seniority: 3,
     remote: 4,
@@ -688,7 +692,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-024",
     title: "Product Engineer",
-    company: "Elevate Software",
+    company: "Mossvektor Labs",
     technology: { name: "react" },
     seniority: 2,
     remote: 3,
@@ -709,7 +713,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-025",
     title: "Go Microservices Developer",
-    company: "TerraCode",
+    company: "Zephrabyte Works",
     technology: { name: "golang" },
     seniority: 3,
     remote: 4,
@@ -758,7 +762,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-027",
     title: "TypeScript Fullstack Dev",
-    company: "BrightNode",
+    company: "Brindlemoth Tech",
     technology: { name: "ts" },
     seniority: 2,
     remote: 3,
@@ -786,10 +790,10 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-028",
     title: "Scala Backend Developer",
-    company: "SkyLedger Group",
+    company: "Fernwhistle Group",
     technology: { name: "scala" },
     seniority: 3,
-    remote: 4,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-04T10:30:00.000Z",
     contracts: [
@@ -838,7 +842,7 @@ const allOffers: JobOffer[] = [
     company: "ByteShift Labs",
     technology: { name: "aws" },
     seniority: 4,
-    remote: 5,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-05-26T12:00:00.000Z",
     contracts: [
@@ -856,7 +860,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-031",
     title: "Azure DevOps Specialist",
-    company: "NovaTech Solutions",
+    company: "Otterquill Software",
     technology: { name: "azure" },
     seniority: 3,
     remote: 3,
@@ -926,7 +930,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-034",
     title: "GraphQL API Developer",
-    company: "NetPulse Corp.",
+    company: "Plumfjord Systems",
     technology: { name: "ts" },
     seniority: 2,
     remote: 3,
@@ -957,7 +961,7 @@ const allOffers: JobOffer[] = [
     company: "CodeArc Studio",
     technology: { name: "aws" },
     seniority: 3,
-    remote: 5,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-05T08:00:00.000Z",
     contracts: [
@@ -1003,7 +1007,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-037",
     title: "Ruby on Rails Developer",
-    company: "TerraCode",
+    company: "Zephrabyte Works",
     technology: { name: "ruby" },
     seniority: 2,
     remote: 3,
@@ -1024,7 +1028,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-038",
     title: "C# .NET Developer",
-    company: "SkyLedger Group",
+    company: "Fernwhistle Group",
     technology: { name: "c#" },
     seniority: 2,
     remote: 2,
@@ -1052,7 +1056,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-039",
     title: "UX/UI Designer",
-    company: "Elevate Software",
+    company: "Mossvektor Labs",
     technology: { name: "js" },
     seniority: 2,
     remote: 3,
@@ -1122,10 +1126,10 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-042",
     title: "SQL Database Engineer",
-    company: "BrightNode",
+    company: "Brindlemoth Tech",
     technology: { name: "sql" },
     seniority: 3,
-    remote: 3,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-06-06T09:45:00.000Z",
     contracts: [
@@ -1171,7 +1175,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-044",
     title: "Angular Enterprise Developer",
-    company: "DataForge Inc.",
+    company: "Kestrelloom Digital",
     technology: { name: "angular" },
     seniority: 3,
     remote: 2,
@@ -1220,7 +1224,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-046",
     title: "Scrum Master",
-    company: "NovaTech Solutions",
+    company: "Otterquill Software",
     technology: { name: "js" },
     seniority: 3,
     remote: 3,
@@ -1251,7 +1255,7 @@ const allOffers: JobOffer[] = [
     company: "QuantumGrid",
     technology: { name: "python" },
     seniority: 4,
-    remote: 5,
+    remote: 0,
     ua_supported: false,
     created_at: "2025-05-22T11:30:00.000Z",
     contracts: [
@@ -1269,7 +1273,7 @@ const allOffers: JobOffer[] = [
   {
     id: "offer-048",
     title: "Frontend Performance Engineer",
-    company: "Elevate Software",
+    company: "Mossvektor Labs",
     technology: { name: "react" },
     seniority: 3,
     remote: 3,
@@ -1305,6 +1309,8 @@ export interface MockQueryResult {
   currentPage: number;
 }
 
+const workMode = (offer: JobOffer) => remoteToText(offer.remote).toLowerCase();
+
 export function getStaticJobOffers(
   searchParams: URLSearchParams,
 ): MockQueryResult {
@@ -1318,6 +1324,26 @@ export function getStaticJobOffers(
   const catFilters = searchParams.getAll("by_category[]");
   if (catFilters.length > 0) {
     filtered = filtered.filter((o) => catFilters.includes(o.category));
+  }
+
+  const cityFilters = searchParams.getAll("by_city[]");
+  if (cityFilters.length > 0) {
+    filtered = filtered.filter((o) => cityFilters.includes(o.city));
+  }
+
+  const companyFilters = searchParams.getAll("by_company[]");
+  if (companyFilters.length > 0) {
+    filtered = filtered.filter((o) => companyFilters.includes(o.company));
+  }
+
+  const workModeFilters = searchParams.getAll("by_remote[]");
+  if (workModeFilters.length > 0) {
+    filtered = filtered.filter((o) => workModeFilters.includes(workMode(o)));
+  }
+
+  if (searchParams.has("saved")) {
+    const savedIds = searchParams.getAll("by_id[]");
+    filtered = filtered.filter((o) => savedIds.includes(o.id));
   }
 
   const seniorityFilters = searchParams.getAll("by_seniority[]").map(Number);
@@ -1352,27 +1378,71 @@ export function getStaticJobOffers(
     );
   }
 
-  const page = Number(searchParams.get("page")) || 1;
   const count = filtered.length;
   const pages = Math.ceil(count / ITEMS_PER_PAGE);
+  const page = Math.min(
+    Math.max(1, Number(searchParams.get("page")) || 1),
+    Math.max(1, pages),
+  );
   const start = (page - 1) * ITEMS_PER_PAGE;
   const data = filtered.slice(start, start + ITEMS_PER_PAGE);
 
   return { data, pages, count, currentPage: page };
 }
 
-export function getStaticTechnologies(): Technology[] {
-  return techNames.map((name, i) => ({
-    id: `tech-${String(i + 1).padStart(3, "0")}`,
+const toOptions = (
+  prefix: string,
+  names: string[],
+  valueOf: (offer: JobOffer) => string,
+  labels: Record<string, string> = {},
+): FilterOption[] =>
+  names.map((name, i) => ({
+    id: `${prefix}-${String(i + 1).padStart(3, "0")}`,
     name,
-    label: techLabels[name] || name,
+    label: labels[name] || name,
+    count: allOffers.filter((offer) => valueOf(offer) === name).length,
   }));
+
+const distinct = (values: string[]) =>
+  Array.from(new Set(values)).sort((a, b) => a.localeCompare(b, "en"));
+
+export function getStaticTechnologies(): FilterOption[] {
+  return toOptions("tech", techNames, (o) => o.technology.name, techLabels);
 }
 
-export function getStaticCategories(): Category[] {
-  return categoryNames.map((name, i) => ({
-    id: `cat-${String(i + 1).padStart(3, "0")}`,
-    name,
-    label: categoryLabels[name] || name,
-  }));
+export function getStaticCategories(): FilterOption[] {
+  return toOptions("cat", categoryNames, (o) => o.category, categoryLabels);
+}
+
+export function getStaticSeniorities(): FilterOption[] {
+  const labels = Object.fromEntries(
+    [1, 2, 3, 4].map((level) => [level, seniorityLevelToText(level)]),
+  );
+  return toOptions(
+    "seniority",
+    Object.keys(labels),
+    (o) => String(o.seniority),
+    labels,
+  );
+}
+
+export function getStaticWorkModes(): FilterOption[] {
+  return toOptions("mode", ["remote", "hybrid", "onsite"], workMode, {
+    remote: "Remote",
+    hybrid: "Hybrid",
+    onsite: "Onsite",
+  });
+}
+
+export function getStaticCities(): FilterOption[] {
+  const offices = allOffers.filter((offer) => workMode(offer) !== "remote");
+  return toOptions("city", distinct(offices.map((o) => o.city)), (o) => o.city);
+}
+
+export function getStaticCompanies(): FilterOption[] {
+  return toOptions(
+    "company",
+    distinct(allOffers.map((o) => o.company)),
+    (o) => o.company,
+  );
 }

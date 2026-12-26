@@ -4,6 +4,13 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- Every entry of the menu now works: categories, technologies, locations and companies come from the offers, show how many there are, and open the matching list. "Remote" shows the remote offers.
+- New filters: work mode, location and company, in the panel, in the "All filters" dialog and in the address. Above a filtered list stand the number of offers and the filters in force, each with a button to remove it.
+- Back and forward in the browser move between filtered lists.
+- Offers can be saved with a button on the card and are kept on the device. "Saved" and "All offers" replace "Sign In" and "Post a job", which did nothing.
+- The menu works from the keyboard and by touch, and closes after a choice.
+- Offer cards show the city instead of "PL" on every offer, and offers without an office say "Remote".
+- Seven invented company names that turned out to belong to real firms are replaced with made-up ones. The names of real firms, the company types and the blog card are gone from the menu.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 - Offer cards no longer look like links, since the sample offers have no pages of their own; "Employer dashboard", which opened nothing, is gone, and "Explore offers" goes to the offers.
 

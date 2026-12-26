@@ -1,299 +1,225 @@
-'use client';
+"use client";
 
-import { useContext, createContext, useReducer, useEffect, useRef } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import queryString from 'query-string';
+/*
+ * Search state of the offers (filters, sorting, page) and its copy in the
+ * address. Every change adds a history entry, and going back or forward reads
+ * the state from the address again, so a filtered list can be shared and the
+ * browser buttons work.
+ *
+ * The query string is read after hydration instead of through
+ * useSearchParams, which would drop the whole page to a client-only render in
+ * the static export and leave crawlers with no offers in the served HTML.
+ *
+ * The provider sits in the layout, because the header sets the same filters
+ * as the panel beside the list.
+ */
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { usePathname } from "next/navigation";
+import queryString from "query-string";
 
-export type SortTypes = 'created_at' | '-created_at' | 'salary' | '-salary';
-export type EmploymentTypes = 'b2b' | 'uop';
-export type ViewTypes = 'grid' | 'list';
-export type SeniorityTypes = 1 | 2 | 3 | 4;
+import { jumpToContent } from "@/utils/navigation";
 
-interface SearchProps {
+export type SortTypes = "created_at" | "-created_at" | "salary" | "-salary";
+export type EmploymentTypes = "b2b" | "uop";
+export type ViewTypes = "grid" | "list";
+export type ListFilter =
+  | "categories"
+  | "technologies"
+  | "seniorities"
+  | "workModes"
+  | "cities"
+  | "companies";
+
+export type SearchFilters = Record<ListFilter, string[]> & {
+  salary: { from: number | null; to: number | null };
+  saved: boolean;
+};
+
+interface SearchState {
   page: number;
   sort: SortTypes | null;
-  filters: {
-    technologies: string[];
-    categories: string[];
-    seniorities: SeniorityTypes[];
-    salary: {
-      from: number | null;
-      to: number | null;
-    };
-  };
+  filters: SearchFilters;
 }
 
-interface LayoutProps {
+interface JobOffersContextType extends SearchState {
   employmentType: EmploymentTypes;
   viewType: ViewTypes;
-}
-
-interface JobOffersContextType extends SearchProps, LayoutProps {
   setPage: (page: number) => void;
   setSort: (sort: string | null) => void;
-  setTechnologies: (technologies: string[]) => void;
-  setCategories: (categories: string[]) => void;
-  setSeniorities: (seniorities: SeniorityTypes[]) => void;
-  setSalary: (salary: { from: number; to: number }) => void;
+  setFilters: (filters: Partial<SearchFilters>) => void;
+  showOnly: (filters: Partial<SearchFilters>) => void;
   setEmploymentType: (type: string) => void;
   setViewType: (type: string) => void;
-  updateUrl: () => void;
   hasFilters: () => boolean;
+  hasFilter: (filter: keyof SearchFilters) => boolean;
   clearFilters: () => void;
-  hasFilter: (filter: string) => boolean;
-  clearFilter: (filter: string) => void;
+  clearFilter: (filter: keyof SearchFilters) => void;
 }
 
-// Context & Provider
+const listParams: Record<ListFilter, string> = {
+  categories: "by_category",
+  technologies: "by_technology",
+  seniorities: "by_seniority",
+  workModes: "by_remote",
+  cities: "by_city",
+  companies: "by_company",
+};
 
-const JobOffersContext = createContext<JobOffersContextType | undefined>(undefined);
+const listFilters = Object.keys(listParams) as ListFilter[];
 
-const searchStateFromQuery = (search: string): SearchProps => {
-  const parsedParams = queryString.parse(search, { arrayFormat: 'bracket', parseNumbers: true });
+const emptyFilters: SearchFilters = {
+  categories: [],
+  technologies: [],
+  seniorities: [],
+  workModes: [],
+  cities: [],
+  companies: [],
+  salary: { from: null, to: null },
+  saved: false,
+};
+
+const emptySearch: SearchState = { page: 1, sort: null, filters: emptyFilters };
+
+const toList = (value: unknown) =>
+  Array.from(new Set([value].flat().filter(Boolean).map(String)));
+
+const searchFromQuery = (search: string): SearchState => {
+  const params = queryString.parse(search, { arrayFormat: "bracket" });
+  const lists = Object.fromEntries(
+    listFilters.map((filter) => [filter, toList(params[listParams[filter]])]),
+  ) as Record<ListFilter, string[]>;
 
   return {
-    page: Number(parsedParams['page']) || 1,
-    sort: (parsedParams['sort'] as SortTypes) || null,
+    page: Number(params.page) || 1,
+    sort: (toList(params.sort)[0] as SortTypes) || null,
     filters: {
-      technologies: (parsedParams['by_technology'] as string[]) || [],
-      categories: (parsedParams['by_category'] as string[]) || [],
-      seniorities: (parsedParams['by_seniority'] as SeniorityTypes[]) || [],
+      ...lists,
       salary: {
-        from: Number(parsedParams['by_salary[from]']) || null,
-        to: Number(parsedParams['by_salary[to]']) || null,
+        from: Number(params["by_salary[from]"]) || null,
+        to: Number(params["by_salary[to]"]) || null,
       },
+      saved: params.saved === "1",
     },
   };
 };
 
-const JobOffersProvider = ({ children }: { children: React.ReactNode }) => {
-  const router = useRouter();
+export const searchToQuery = ({ page, sort, filters }: SearchState) =>
+  queryString.stringify(
+    {
+      page: page > 1 ? page : null,
+      sort,
+      ...Object.fromEntries(
+        listFilters.map((filter) => [listParams[filter], filters[filter]]),
+      ),
+      "by_salary[from]": filters.salary.from,
+      "by_salary[to]": filters.salary.to,
+      saved: filters.saved ? 1 : null,
+    },
+    { arrayFormat: "bracket", skipEmptyString: true, skipNull: true },
+  );
+
+const searchToUrl = (search: SearchState) => {
+  const query = searchToQuery(search);
+  return query ? `/?${query}` : "/";
+};
+
+export const filtersToUrl = (filters: Partial<SearchFilters>) =>
+  searchToUrl({ ...emptySearch, filters: { ...emptyFilters, ...filters } });
+
+const JobOffersContext = createContext<JobOffersContextType | undefined>(
+  undefined,
+);
+
+const JobOffersProvider = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
-
-  /*
-   * The query string is read after hydration instead of through useSearchParams,
-   * which would drop the whole page to a client-only render in the static export
-   * and leave crawlers with no offers in the served HTML.
-   */
-  const queryRead = useRef(false);
-  const initialSearchState = searchStateFromQuery('');
-
-  // Search reducer
-
-  const searchReducer = (state: SearchProps, action: any) => {
-    switch (action.type) {
-      case 'SET_ALL':
-        return action.payload;
-      case 'SET_PAGE':
-        return { ...state, page: action.payload };
-      case 'SET_SORT':
-        return { ...state, sort: action.payload };
-      case 'SET_TECHNOLOGIES':
-        return { ...state, filters: { ...state.filters, technologies: action.payload } };
-      case 'SET_CATEGORIES':
-        return { ...state, filters: { ...state.filters, categories: action.payload } };
-      case 'SET_SENIORITIES':
-        return { ...state, filters: { ...state.filters, seniorities: action.payload } };
-      case 'SET_SALARY_FROM':
-        return { ...state, filters: { ...state.filters, salary: { ...state.filters.salary, from: action.payload } } };
-      case 'SET_SALARY_TO':
-        return { ...state, filters: { ...state.filters, salary: { ...state.filters.salary, to: action.payload } } };
-      case 'SET_EMPLOYMENT_TYPE':
-        return { ...state, employmentType: action.payload };
-      case 'SET_VIEW_TYPE':
-        return { ...state, viewType: action.payload };
-      default:
-        return state;
-    }
-  };
-
-  const [searchState, searchDispatch] = useReducer(searchReducer, initialSearchState);
-
-  // Update URL query params on state change
-
-  const updateUrl = () => {
-    const queryParameters = {
-      ...((new URLSearchParams(window.location.search).has('page') || searchState.page != 1) && { page: searchState.page }),
-      sort: searchState.sort,
-      by_technology: searchState.filters.technologies,
-      by_category: searchState.filters.categories,
-      by_seniority: searchState.filters.seniorities,
-      'by_salary[from]': searchState.filters.salary.from,
-      'by_salary[to]': searchState.filters.salary.to,
-    };
-
-    const query = queryString.stringify(queryParameters, {
-      arrayFormat: 'bracket',
-      skipEmptyString: true,
-      skipNull: true,
-    });
-
-    const newPath = query ? `${pathname}?${query}` : pathname;
-
-    router.push(newPath, { scroll: false });
-  };
+  const [search, setSearch] = useState(emptySearch);
+  const [employmentType, setEmploymentType] = useState<EmploymentTypes>("b2b");
+  const [viewType, setViewType] = useState<ViewTypes>("grid");
+  const jumpRequested = useRef(false);
 
   useEffect(() => {
-    if (!queryRead.current) {
-      queryRead.current = true;
-      if (window.location.search) {
-        searchDispatch({ type: 'SET_ALL', payload: searchStateFromQuery(window.location.search) });
-      }
-      return;
-    }
-    updateUrl();
-  }, [searchState]);
+    const readAddress = () =>
+      setSearch(searchFromQuery(window.location.search));
 
-  // Layout reducer
+    readAddress();
+    window.addEventListener("popstate", readAddress);
+    return () => window.removeEventListener("popstate", readAddress);
+  }, [pathname]);
 
-  const layoutInitalState: LayoutProps = {
-    employmentType: 'b2b',
-    viewType: 'grid',
-  };
+  useEffect(() => {
+    if (!jumpRequested.current) return;
+    jumpRequested.current = false;
+    jumpToContent();
+  }, [search]);
 
-  const layoutReducer = (state: LayoutProps, action: any) => {
-    switch (action.type) {
-      case 'SET_EMPLOYMENT_TYPE':
-        return { ...state, employmentType: action.payload };
-      case 'SET_VIEW_TYPE':
-        return { ...state, viewType: action.payload };
-      default:
-        return state;
+  const changeSearch = (next: SearchState) => {
+    setSearch(next);
+    const url = searchToUrl(next);
+    if (url !== window.location.pathname + window.location.search) {
+      window.history.pushState(null, "", url);
     }
   };
 
-  const [layoutState, layoutDispatch] = useReducer(layoutReducer, layoutInitalState);
+  const setFilters = (filters: Partial<SearchFilters>) =>
+    changeSearch({
+      ...search,
+      page: 1,
+      filters: { ...search.filters, ...filters },
+    });
 
-  // Search Dispatch actions
-
-  const setPage = (page: number) => {
-    searchDispatch({ type: 'SET_PAGE', payload: page });
+  const showOnly = (filters: Partial<SearchFilters>) => {
+    jumpRequested.current = true;
+    changeSearch({
+      ...search,
+      page: 1,
+      filters: { ...emptyFilters, ...filters },
+    });
   };
 
-  const setSort = (sort: string | null) => {
-    searchDispatch({ type: 'SET_SORT', payload: sort });
+  const hasFilter = (filter: keyof SearchFilters) => {
+    const { salary, saved, ...lists } = search.filters;
+    if (filter === "salary") return Boolean(salary.from || salary.to);
+    if (filter === "saved") return saved;
+    return lists[filter].length > 0;
   };
-
-  const setTechnologies = (technologies: string[]) => {
-    searchDispatch({ type: 'SET_TECHNOLOGIES', payload: technologies });
-    searchDispatch({ type: 'SET_PAGE', payload: 1 });
-  };
-
-  const setCategories = (categories: string[]) => {
-    searchDispatch({ type: 'SET_CATEGORIES', payload: categories });
-    searchDispatch({ type: 'SET_PAGE', payload: 1 });
-  };
-
-  const setSeniorities = (seniorities: SeniorityTypes[]) => {
-    searchDispatch({ type: 'SET_SENIORITIES', payload: seniorities });
-    searchDispatch({ type: 'SET_PAGE', payload: 1 });
-  };
-
-  const setSalary = (salary: { from: number; to: number }) => {
-    searchDispatch({ type: 'SET_SALARY_FROM', payload: salary.from });
-    searchDispatch({ type: 'SET_SALARY_TO', payload: salary.to });
-  };
-
-  // Layout Dispatch
-
-  const setEmploymentType = (type: string) => {
-    layoutDispatch({ type: 'SET_EMPLOYMENT_TYPE', payload: type });
-  };
-
-  const setViewType = (type: string) => {
-    layoutDispatch({ type: 'SET_VIEW_TYPE', payload: type });
-  };
-
-  // Helpers
-
-  const hasFilters = () => {
-    return (
-      searchState.filters.technologies.length > 0 ||
-      searchState.filters.categories.length > 0 ||
-      searchState.filters.seniorities.length > 0 ||
-      searchState.sort ||
-      searchState.filters.salary.from ||
-      searchState.filters.salary.to
-    );
-  };
-
-  const clearFilters = () => {
-    searchDispatch({ type: 'SET_TECHNOLOGIES', payload: [] });
-    searchDispatch({ type: 'SET_CATEGORIES', payload: [] });
-    searchDispatch({ type: 'SET_SENIORITIES', payload: [] });
-    searchDispatch({ type: 'SET_SORT', payload: '' });
-    searchDispatch({ type: 'SET_SALARY_FROM', payload: null });
-    searchDispatch({ type: 'SET_SALARY_TO', payload: null });
-  };
-
-  const hasFilter = (filter: string) => {
-    switch (filter) {
-      case 'technologies':
-        return searchState.filters.technologies.length > 0;
-      case 'categories':
-        return searchState.filters.categories.length > 0;
-      case 'seniorities':
-        return searchState.filters.seniorities.length > 0;
-      case 'sort':
-        return searchState.sort;
-      case 'salary':
-        return searchState.filters.salary.from || searchState.filters.salary.to;
-      default:
-        return false;
-    }
-  };
-
-  const clearFilter = (filter: string) => {
-    switch (filter) {
-      case 'technologies':
-        searchDispatch({ type: 'SET_TECHNOLOGIES', payload: [] });
-        break;
-      case 'categories':
-        searchDispatch({ type: 'SET_CATEGORIES', payload: [] });
-        break;
-      case 'seniorities':
-        searchDispatch({ type: 'SET_SENIORITIES', payload: [] });
-        break;
-      case 'sort':
-        searchDispatch({ type: 'SET_SORT', payload: '' });
-        break;
-      case 'salary':
-        searchDispatch({ type: 'SET_SALARY_FROM', payload: null });
-        searchDispatch({ type: 'SET_SALARY_TO', payload: null });
-        break;
-      default:
-        break;
-    }
-  };
-
-  // Context value
 
   const value: JobOffersContextType = {
-    ...searchState,
-    ...layoutState,
-    updateUrl,
-    setPage,
-    setSort,
-    setTechnologies,
-    setCategories,
-    setSeniorities,
-    setSalary,
-    setEmploymentType,
-    setViewType,
-    hasFilters,
-    clearFilters,
+    ...search,
+    employmentType,
+    viewType,
+    setPage: (page) => changeSearch({ ...search, page }),
+    setSort: (sort) => changeSearch({ ...search, sort: sort as SortTypes }),
+    setFilters,
+    showOnly,
+    setEmploymentType: (type) => setEmploymentType(type as EmploymentTypes),
+    setViewType: (type) => setViewType(type as ViewTypes),
+    hasFilters: () =>
+      Boolean(search.sort) ||
+      (Object.keys(emptyFilters) as Array<keyof SearchFilters>).some(hasFilter),
     hasFilter,
-    clearFilter,
+    clearFilters: () => changeSearch(emptySearch),
+    clearFilter: (filter) => setFilters({ [filter]: emptyFilters[filter] }),
   };
 
-  return <JobOffersContext.Provider value={value}>{children}</JobOffersContext.Provider>;
+  return (
+    <JobOffersContext.Provider value={value}>
+      {children}
+    </JobOffersContext.Provider>
+  );
 };
 
 const useJobOffers = () => {
   const context = useContext(JobOffersContext);
 
   if (context === undefined) {
-    throw new Error('useJobOffers hook must be used within a JobOffersProvider');
+    throw new Error("useJobOffers hook must be used within a JobOffersProvider");
   }
 
   return context;
