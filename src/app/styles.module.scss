@@ -9,6 +9,12 @@
   align-items: flex-start;
   gap: 32px;
   flex-direction: row-reverse;
+
+  /* It takes the focus only so that the next Tab lands on the offers; a ring around the whole list says nothing. */
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .offers {

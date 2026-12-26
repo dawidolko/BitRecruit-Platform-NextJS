@@ -122,7 +122,7 @@ npm start
 Linting:
 
 ```bash
-npm run lint
+npm run typecheck
 ```
 
 ### Configuration

@@ -24,7 +24,7 @@
     display: none;
   }
 
-  .panel > .group {
+  .panel > .group:first-child {
     border-bottom: 0;
   }
 }

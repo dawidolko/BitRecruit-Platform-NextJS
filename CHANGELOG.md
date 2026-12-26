@@ -4,6 +4,10 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+## 2.1.0 (2026-12-26)
+
+The whole menu works, offers can be saved, and a filtered list has its own address.
+
 - Every entry of the menu now works: categories, technologies, locations and companies come from the offers, show how many there are, and open the matching list. "Remote" shows the remote offers.
 - New filters: work mode, location and company, in the panel, in the "All filters" dialog and in the address. Above a filtered list stand the number of offers and the filters in force, each with a button to remove it.
 - Back and forward in the browser move between filtered lists.
@@ -13,6 +17,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - Seven invented company names that turned out to belong to real firms are replaced with made-up ones. The names of real firms, the company types and the blog card are gone from the menu.
 - The title and the first sentence say "Poland and Europe", because more than half of the offers with an office are abroad.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
+- An opened address of a filtered list no longer draws a blue frame around the offers, and the filter panel on a phone has one bottom edge instead of two.
 - Offer cards no longer look like links, since the sample offers have no pages of their own; "Employer dashboard", which opened nothing, is gone, and "Explore offers" goes to the offers.
 
 ## 2.0.2 (2026-12-25)
