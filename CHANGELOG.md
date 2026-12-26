@@ -11,6 +11,7 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 - The menu works from the keyboard and by touch, and closes after a choice.
 - Offer cards show the city instead of "PL" on every offer, and offers without an office say "Remote".
 - Seven invented company names that turned out to belong to real firms are replaced with made-up ones. The names of real firms, the company types and the blog card are gone from the menu.
+- The title and the first sentence say "Poland and Europe", because more than half of the offers with an office are abroad.
 - Shared links have a new picture: the page itself above a band with the logo, the name and the address.
 - Offer cards no longer look like links, since the sample offers have no pages of their own; "Employer dashboard", which opened nothing, is gone, and "Explore offers" goes to the offers.
 

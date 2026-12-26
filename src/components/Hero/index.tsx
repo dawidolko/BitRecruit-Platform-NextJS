@@ -15,7 +15,7 @@ export default function Hero() {
         Launch Your Career in <span className={s.titleGradient}>Tech</span>
       </h1>
       <p className={s.description}>
-        Developer jobs in Poland with the salary range in every offer. Filter by technology, seniority and pay.
+        Developer jobs in Poland and Europe with the salary range in every offer. Filter by technology, seniority and pay.
       </p>
       <Button
         component="a"
