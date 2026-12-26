@@ -1,6 +1,5 @@
 @import "./variables.scss";
 
-// Containers
 @mixin min($bp, $max: "null", $device: "screen") {
   @if $max == "null" {
     @media only #{$device} and (min-width: #{$bp}) {

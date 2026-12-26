@@ -1,3 +1,10 @@
+/* Global styles: the reset, the focus ring, the skip link and the visually hidden text.
+   .skip-link: Skip link: hidden until it receives keyboard focus, then pinned to the top of the viewport.
+   Without it every keyboard user has to tab through the whole header before reaching the offer list.
+   #main-content:focus: The skip link moves focus here; it is a target, not a tab stop.
+   a:focus-visible: A visible focus indicator on every interactive element.
+   .visually-hidden: Visually hidden but available to assistive technology and to crawlers. */
+
 * {
   margin: 0;
   padding: 0;
@@ -26,15 +33,6 @@ a {
   text-decoration: none;
 }
 
-/* -------------------------------------------------------------------------
-   Accessibility (WCAG 2.1 AA)
-   ------------------------------------------------------------------------- */
-
-/*
-  Skip link: hidden until it receives keyboard focus, then pinned to the top of
-  the viewport. Without it every keyboard user has to tab through the whole
-  header before reaching the offer list.
-*/
 .skip-link {
   position: absolute;
   top: -100px;
@@ -57,7 +55,6 @@ a {
   }
 }
 
-/* The skip link moves focus here; it is a target, not a tab stop. */
 #main-content:focus {
   outline: none;
 }
@@ -74,7 +71,6 @@ a {
   }
 }
 
-/* A visible focus indicator on every interactive element. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -97,7 +93,6 @@ textarea:focus-visible,
   }
 }
 
-/* Visually hidden but available to assistive technology and to crawlers. */
 .visually-hidden {
   position: absolute !important;
   width: 1px;

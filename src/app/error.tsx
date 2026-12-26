@@ -1,10 +1,9 @@
-'use client'; // Error components must be Client Components
+'use client'; /* Error page of the app: logs the error and offers to render the segment again. Error components must be client components. */
 
 import { useEffect } from 'react';
 
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    // Log the error to an error reporting service
     console.error(error);
   }, [error]);
 
@@ -13,7 +12,6 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
       <h2>Something went wrong!</h2>
       <button
         onClick={
-          // Attempt to recover by trying to re-render the segment
           () => reset()
         }
       >

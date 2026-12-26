@@ -1,3 +1,8 @@
+/* Styles of the filter column and of the dialog with all filters.
+   .panel > .group:not(:first-child): On a phone the offers come first: the groups live in the "All filters"
+   dialog.
+   .modalContent: The filter dialog reuses the sidebar groups; it only needs its own padding. */
+
 .panel {
   background: #1c1917;
   max-width: 280px;
@@ -19,7 +24,6 @@
     margin-bottom: 20px;
   }
 
-  /* On a phone the offers come first: the groups live in the "All filters" dialog. */
   .panel > .group:not(:first-child) {
     display: none;
   }
@@ -107,7 +111,6 @@
   align-items: stretch;
 }
 
-/* The filter dialog reuses the sidebar groups; it only needs its own padding. */
 .modalContent {
   padding: 4px 2px 8px;
 }

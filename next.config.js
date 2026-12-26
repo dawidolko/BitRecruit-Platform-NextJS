@@ -1,3 +1,5 @@
+/* Next.js settings: a static export with trailing slashes and unoptimised images. ESLint runs as its own
+   command, so a build does not stop on lint errors. */
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
@@ -6,8 +8,6 @@ const nextConfig = {
     unoptimized: true,
   },
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
   typescript: {

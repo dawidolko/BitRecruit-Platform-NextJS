@@ -1,6 +1,7 @@
 /*
  * Support block (GitHub Sponsors, Buy Coffee) and the "Install app" button
  * in the footer, on the dark stone background with the orange accent.
+ * @media (max-width: 767px): On phones the page end clears the floating support and accessibility buttons.
  */
 .sk-support {
   --sk-fg: #f5f5f4;
@@ -149,7 +150,6 @@ html[data-pwa='ios'] .sk-support .sk-install {
   }
 }
 
-/* On phones the page end clears the floating support and accessibility buttons. */
 @media (max-width: 767px) {
   .site-footer {
     padding-bottom: 136px;
