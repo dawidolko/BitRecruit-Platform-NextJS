@@ -4,6 +4,8 @@ What changed for the people who use the project. Versions follow [SemVer](https:
 
 ## Unreleased
 
+- The share pictures carry the new dawidolko.pl logo.
+
 ## 2.1.0 (2026-12-26)
 
 The whole menu works, offers can be saved, and a filtered list has its own address.
